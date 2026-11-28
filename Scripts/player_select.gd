@@ -61,12 +61,15 @@ func _process(delta: float) -> void:
 
 		if clock_frames[i] != clock_targets[i] and frame_timers[i] <= 0:
 			frame_timers[i] = TIME_PER_FRAME
-			if clock_frames[i] == 11 and clock_targets[i] < 8:
-				clock_frames[i] = 0
-			elif clock_frames[i] == 0 and clock_targets[i] > 5:
-				clock_frames[i] = 11
+
+			if min(clock_frames[i], clock_targets[i]) - (max(clock_frames[i], clock_targets[i]) - 12) < abs(clock_frames[i] - clock_targets[i]):
+				clock_frames[i] += sign(clock_frames[i] - clock_targets[i])
 			else:
 				clock_frames[i] += sign(clock_targets[i] - clock_frames[i])
+
+			clock_frames[i] %= 12
+			clock_frames[i] += 12
+			clock_frames[i] %= 12
 
 		get_node("Player" + str(i + 1) + " TT").frame = clock_frames[i]
 

@@ -84,8 +84,8 @@ player1 = NodePath("../Player")
 player2 = NodePath("../Player2")
 
 [node name="MainThemeLoopPlayer" type="AudioStreamPlayer2D" parent="." unique_id=441424644]
+position = Vector2(-1, 0)
 stream = ExtResource("5_1l0tm")
-autoplay = true
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=2044560202]
 offset_left = 4.0

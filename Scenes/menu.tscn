@@ -146,4 +146,11 @@ offset_right = -27.0
 offset_bottom = 97.0
 text = "multiplayer"
 
+[node name="ai button" type="Button" parent="." unique_id=2060086058]
+offset_left = 86.0
+offset_top = 3.0
+offset_right = 139.0
+offset_bottom = 34.0
+text = "ai	"
+
 [connection signal="button_down" from="Button" to="." method="_on_button_button_down"]

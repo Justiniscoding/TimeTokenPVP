@@ -81,7 +81,7 @@ func solve(inputs: Array[float]) -> Array[float]:
 	var output: Array[float] = []
 
 	for node in layers[layers.size() - 1].nodes:
-		output.push_back(node.value)
+		output.push_back(min(node.value, 1.0))
 
 	return output
 

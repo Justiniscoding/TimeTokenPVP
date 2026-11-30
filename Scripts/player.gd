@@ -22,6 +22,8 @@ var canDoubleJump = false
 
 var pnum
 
+var misses = 0
+
 class timer:
 	var time = 0
 
@@ -66,10 +68,10 @@ var hasTime = false
 var currentAttack = Attacks.NONE
 
 enum WeaponState{
+	READY,
 	CHARGING,
 	ATTACKING,
-	COOLDOWN,
-	READY
+	COOLDOWN
 }
 
 var weapons = {
@@ -267,6 +269,7 @@ func fight():
 				didAttack = true
 				if playerNumber == 1:
 					var fireball = fireballScene.instantiate()
+					fireball.player = self
 					get_parent().add_child(fireball)
 
 					fireball.position = position + Vector2(facing * 20, -10)
@@ -274,6 +277,7 @@ func fight():
 					fireball.direction = facing
 				elif playerNumber == 2:
 					var lightning = lightningScene.instantiate()
+					lightning.player = self
 					get_parent().add_child(lightning)
 
 					lightning.position = position + Vector2(facing * 150, -30)
@@ -302,6 +306,8 @@ func fight():
 
 	
 	if weaponState == WeaponState.ATTACKING and active.can():
+		if not didAttack:
+			misses += 1
 		didAttack = false
 		weaponState = WeaponState.COOLDOWN
 		if currentAttack == Attacks.SHORT:

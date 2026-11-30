@@ -4,6 +4,8 @@ var start = load("res://Sound Effects/fire ball conjure.mp3")
 var middle = load("res://Sound Effects/fireball swoosh.mp3")
 var end = load("res://Sound Effects/explode.mp3")
 
+var player: Node
+
 var speed = 250
 
 var direction = 1
@@ -11,6 +13,9 @@ var direction = 1
 var timer = 0
 
 var middleAudio
+
+var did_hit = false
+
 
 func playAudio(stream, db):
 	var audio = AudioStreamPlayer.new()
@@ -40,6 +45,7 @@ func _physics_process(delta: float) -> void:
 			middleAudio.stop()
 		playAudio(end, 10)
 		$AnimatedSprite2D.connect("animation_finished", func():
+			player.misses += 1
 			queue_free())
 		return
 
@@ -54,6 +60,8 @@ func _physics_process(delta: float) -> void:
 			else:				
 				playerNumber = 2
 
+			did_hit = true
+
 			if Global.isMultiplayer:
 				Global.emit("hitPlayer", body.get_parent().name, 5, 400 * direction, 0, 0)
 			else:
@@ -67,6 +75,8 @@ func _physics_process(delta: float) -> void:
 		set_physics_process(false)
 
 		$AnimatedSprite2D.connect("animation_finished", func():
+			if not did_hit:
+				player.misses += 1
 			queue_free())
 
 

@@ -2,8 +2,13 @@ extends Node2D
 
 const player_scene = preload("res://Scenes/player.tscn")
 
-const POPULATION_SIZE = 20
+const POPULATION_SIZE = 40
 const INACTIVITY_TIMEOUT = 15
+
+const INPUT_NODES = 13
+const HIDDEN_LAYERS = 2
+const HIDDEN_NODES = 15
+const OUTPUT_NODES = 6
 
 class AiPlayer:
 	var nn: NeuralNetwork
@@ -16,17 +21,30 @@ var last_fought = 0
 
 var generation = 1
 
+var last_fitness_1 := 0.0
+var last_fitness_2 := 0.0
 var top_fitness_1 = 0
 var top_fitness_2 = 0
 
 var network: NeuralNetwork
 var network2: NeuralNetwork
 
+var facing_timer1 = 0
+var facing_timer2 = 0
+
 var useless_timer1 = 0
 var last_hp2 = 0
 
 var useless_timer2 = 0
 var last_hp1 = 0
+
+var game_time := 0.0
+
+func leakyReLU(x: float) -> float:
+	if x >= 0:
+		return x
+
+	return x / 100.0
 
 func _ready() -> void:
 	# TODO: Take this out
@@ -54,14 +72,11 @@ func _ready() -> void:
 	for i in range(POPULATION_SIZE):
 		var player = AiPlayer.new()
 
-		player.nn = NeuralNetwork.new(7, 2, 10, 6, func(x):
-			return max(0, x))
+		player.nn = NeuralNetwork.new(INPUT_NODES, HIDDEN_LAYERS, HIDDEN_NODES, OUTPUT_NODES, leakyReLU)
 
 		var player2 = AiPlayer.new()
 
-		player2.nn = NeuralNetwork.new(7, 2, 10, 6, func(x):
-			return max(0, x))
-
+		player2.nn = NeuralNetwork.new(INPUT_NODES, HIDDEN_LAYERS, HIDDEN_NODES, OUTPUT_NODES, leakyReLU)
 
 		population1.push_back(player)
 		population2.push_back(player2)
@@ -70,6 +85,16 @@ func _ready() -> void:
 	network2 = population2[0].nn
 
 func calculate_nn() -> void:
+	var projectile_coords = Vector2.ZERO
+	var projectile_dist = 99999
+
+	for child in get_children():
+		if child.name.begins_with("RigidBody") or child.name.begins_with("Fireball") or child.name.begins_with("Crossbow") or child.name.begins_with("Lightning"):
+			var distance = ($Player2.position - child.position).length()
+			if distance < projectile_dist:
+				projectile_dist = distance
+				projectile_coords = ($Player2.position - child.position) / Vector2(400.0, 400.0)
+	
 	var network_input: Array[float] = [
 		$Player2.position.x / 350.0,
 		$Player2.position.y / -200.0,
@@ -77,8 +102,15 @@ func calculate_nn() -> void:
 		($Player2.position.y - $Player.position.y) / 300.0,
 		$Player2.velocity.x / 300.0,
 		$Player2.velocity.y / 1000.0,
-		1.0 if $Player2.canDoubleJump or $Player2.is_on_floor() else 0.0
+		1.0 if $Player2.canDoubleJump or $Player2.is_on_floor() else 0.0,
+		Global.p2hp / 100.0,
+		Global.p1hp / 100.0,
+		$Player2.weaponState / 3.0,
+		$Player.weaponState / 3.0,
+		projectile_coords.x,
+		projectile_coords.y,
 	]
+
 	var results = network2.solve(network_input)
 
 	$Player2.ai_inputs = {
@@ -89,6 +121,17 @@ func calculate_nn() -> void:
 		range = results[4],
 	}
 
+	projectile_coords = Vector2.ZERO
+	projectile_dist = 99999
+
+	for child in get_children():
+		if child.name.begins_with("RigidBody") or child.name.begins_with("Fireball") or child.name.begins_with("Crossbow") or child.name.begins_with("Lightning"):
+			var distance = ($Player.position - child.position).length()
+			if distance < projectile_dist:
+				projectile_dist = distance
+				projectile_coords = ($Player.position - child.position) / Vector2(400.0, 400.0)
+	
+
 	network_input = [
 		$Player.position.x / 350.0,
 		$Player.position.y / -200.0,
@@ -96,7 +139,13 @@ func calculate_nn() -> void:
 		($Player.position.y - $Player2.position.y) / 300.0,
 		$Player.velocity.x / 300.0,
 		$Player.velocity.y / 1000.0,
-		1.0 if $Player.canDoubleJump or $Player.is_on_floor() else 0.0
+		1.0 if $Player.canDoubleJump or $Player.is_on_floor() else 0.0,
+		Global.p1hp / 100.0,
+		Global.p2hp / 100.0,
+		$Player.weaponState / 3.0,
+		$Player2.weaponState / 3.0,
+		projectile_coords.x,
+		projectile_coords.y
 	]
 
 	results = network.solve(network_input)
@@ -108,6 +157,7 @@ func calculate_nn() -> void:
 		short = results[3],
 		range = results[4],
 	}
+
 
 var solve_timer = 0
 
@@ -124,36 +174,52 @@ func reset_scene() -> void:
 	Global.p1hp = 100
 	Global.p2hp = 100
 
+	game_time = 0
+
+	$Player.misses = 0
+	$Player2.misses = 0
+
 
 func assign_fitness() -> void:
-	var fitness1 = 100 - Global.p2hp + 1
-	var fitness2 = 100 - Global.p1hp + 1
+	var p1_dmg = 100 - Global.p2hp
+	var p2_dmg = 100 - Global.p1hp
 
-	if Global.p1hp > Global.p2hp:
-		fitness1 += 10
-	elif Global.p1hp < Global.p2hp:
-		fitness2 += 10
+	var fitness1 = 5 * p1_dmg - 3 * p2_dmg + 0.25 * game_time - $Player.misses * 2
+	var fitness2 = 5 * p2_dmg - 3 * p1_dmg + 0.25 * game_time - $Player2.misses * 2
+
+	print("misses: ", $Player.misses, " ", $Player2.misses)
+
+	if game_time > 10:
+		fitness1 += (facing_timer1 / game_time) * 10
+		fitness2 += (facing_timer2 / game_time) * 10
 	
-	if useless_timer1 <= 0.1:
-		fitness1 -= 5
-	if useless_timer2 <= 0.1:
-		fitness2 -= 5
-	
+	if fitness1 == fitness2:
+		fitness1 = 0
+		fitness2 = 0
+
 	if Global.p1hp == 0:
-		fitness2 += 300
-	if Global.p2hp == 0:
-		fitness2 += 300
+		fitness2 += 50
+	elif Global.p2hp == 0:
+		fitness1 += 50
 
-	if $Player in $DeadZone.get_overlapping_bodies():
+	if $Player in $DeadZone.get_overlapping_bodies() and Global.p1hp >= 95:
 		fitness1 /= 3.0
-	if $Player2 in $DeadZone.get_overlapping_bodies():
+	elif $Player in $DeadZone.get_overlapping_bodies():
+		fitness1 /= 1.5
+
+	if $Player2 in $DeadZone.get_overlapping_bodies() and Global.p2hp >= 95:
 		fitness2 /= 3.0
+	elif $Player2 in $DeadZone.get_overlapping_bodies():
+		fitness2 /= 1.5
 
 	population1[last_fought].fitness = fitness1
 	population2[last_fought].fitness = fitness2
 
 	top_fitness_1 = max(top_fitness_1, fitness1)
 	top_fitness_2 = max(top_fitness_2, fitness2)
+
+	last_fitness_1 = fitness1
+	last_fitness_2 = fitness2
 
 func evolve() -> void:
 	var evolution_pool := [[], []]
@@ -173,6 +239,9 @@ func evolve() -> void:
 			best2 = player
 		for i in range(player.fitness):
 			evolution_pool[1].push_back(player.nn)
+
+	population1.clear()
+	population2.clear()
 	
 	for i in range(2):
 		var new_player_1 = AiPlayer.new()
@@ -187,8 +256,13 @@ func evolve() -> void:
 	
 	for pool in evolution_pool:
 		for i in range(POPULATION_SIZE - 2):
+			if pool.size() < 2:
+				break
 			var p1: NeuralNetwork = pool.pick_random()
 			var p2: NeuralNetwork = pool.pick_random()
+
+			pool.erase(p1)
+			pool.erase(p2)
 
 			var child: NeuralNetwork = p1.clone()
 
@@ -198,13 +272,19 @@ func evolve() -> void:
 				if is_mutating:
 					var alpha = randf() * 1.1 - 0.1;
 					child.connectors[connector_index].weight = alpha * p1.connectors[connector_index].weight + (1.0 - alpha) * p2.connectors[connector_index].weight
-				child.connectors[connector_index].weight += randfn(0.0, 0.25);
+				child.connectors[connector_index].weight += randfn(0.0, 0.20);
+
+				if randf() <= 0.005:
+					child.connectors[connector_index].weight = randfn(0.0, 0.5);
 			for layer_index in range(child.layers.size()):
 				for node_index in range(child.layers[layer_index].nodes.size()):
 					if is_mutating:
 						var alpha = randf() * 1.1 - 0.1;
 						child.layers[layer_index].nodes[node_index].bias = alpha * p1.layers[layer_index].nodes[node_index].bias + (1.0 - alpha) * p2.layers[layer_index].nodes[node_index].bias
-					child.layers[layer_index].nodes[node_index].bias += randfn(0.0, 0.25);
+					child.layers[layer_index].nodes[node_index].bias += randfn(0.0, 0.20);
+
+					if randf() <= 0.005:
+						child.layers[layer_index].nodes[node_index].bias = randfn(0.0, 0.5)
 
 			var new_player = AiPlayer.new()
 			new_player.nn = child
@@ -215,6 +295,16 @@ func evolve() -> void:
 			else:
 				new_player.character = best2.character
 				population2.push_back(new_player)
+	
+	for i in range(POPULATION_SIZE - population1.size()):
+		var new_player = AiPlayer.new()
+		new_player.nn = NeuralNetwork.new(INPUT_NODES, HIDDEN_LAYERS, HIDDEN_NODES, OUTPUT_NODES, leakyReLU)
+		population1.push_back(new_player)
+
+	for i in range(POPULATION_SIZE - population2.size()):
+		var new_player = AiPlayer.new()
+		new_player.nn = NeuralNetwork.new(INPUT_NODES, HIDDEN_LAYERS, HIDDEN_NODES, OUTPUT_NODES, leakyReLU)
+		population2.push_back(new_player)
 
 	population1.shuffle()
 	population2.shuffle()
@@ -241,14 +331,18 @@ func start_next_generation() -> void:
 	solve_timer = 1 / 20.0
 	useless_timer1 = INACTIVITY_TIMEOUT
 	useless_timer2 = INACTIVITY_TIMEOUT
+	facing_timer1 = 0
+	facing_timer2 = 0
 
 	reset_cooldown = 1
 
 func _process(delta: float) -> void:
+	game_time += delta
+
 	if Input.is_action_pressed("ui_text_backspace"):
 		Engine.time_scale = 1
 	else:
-		Engine.time_scale = 8
+		Engine.time_scale = 6
 
 	if reset_cooldown > 0:
 		reset_cooldown -= delta
@@ -267,10 +361,15 @@ func _process(delta: float) -> void:
 			last_hp1 = Global.p1hp
 			useless_timer2 = INACTIVITY_TIMEOUT
 
+	if $Player.facing != sign($Player.position.x - $Player2.position.x):
+		facing_timer1 += delta
+	if $Player2.facing != sign($Player2.position.x - $Player.position.x):
+		facing_timer2 += delta
+
 	if useless_timer2 < 0 and useless_timer1 < 0:
 		start_next_generation()
 
-	if (Input.is_action_just_pressed("Set1") or $DeadZone.has_overlapping_bodies() or $CanvasLayer/New.button_pressed or Global.p1hp <= 0 or Global.p2hp <= 0) and reset_cooldown <= 0:
+	if (Input.is_action_just_pressed("Set1") or $DeadZone.has_overlapping_bodies() or Global.p1hp <= 0 or Global.p2hp <= 0) and reset_cooldown <= 0:
 		start_next_generation()
 
 	if $CanvasLayer/Replay.button_pressed:
@@ -280,7 +379,31 @@ func _process(delta: float) -> void:
 		solve_timer = 1 / 20.0
 
 	if $CanvasLayer/Export.button_pressed:
-		DisplayServer.clipboard_set("1\n" + network.save_weights() + "\n2\n" + network2.save_weights())
+		var file = FileAccess.open("./population.txt", FileAccess.WRITE)
+		if file:
+			file.store_string(str(generation) + "\n")
+			for player in population1:
+				file.store_string(player.nn.save_weights() + "\n")
+			for player in population2:
+				file.store_string(player.nn.save_weights() + "\n")
+			file.close()
+		else:
+			print(FileAccess.get_open_error())
+	
+	if $CanvasLayer/Load.button_pressed:
+		reset_scene()
+		var f := FileAccess.get_file_as_string("./population.txt").split("\n")
+
+		for i in range(1, f.size() - 1):
+			var nn = NeuralNetwork.new(INPUT_NODES, HIDDEN_LAYERS, HIDDEN_NODES, OUTPUT_NODES, leakyReLU)
+			nn.load_weights(f[i])
+			if i < 41:
+				population1[i - 1].nn = nn
+			else:
+				population2[i - 41].nn = nn
+
+		generation = int(f[0])
+		last_fought = 0
 
 	if solve_timer <= 0:
 		calculate_nn()
@@ -288,5 +411,8 @@ func _process(delta: float) -> void:
 		solve_timer = 1 / 20.0
 	else:
 		solve_timer -= delta
-	
-	$CanvasLayer/Label.text = "Generation: " + str(generation) + "\nCurrent index: " + str(last_fought + 1) + "\nP1 Top fitness: " + str(top_fitness_1) + "\nP2 Top fitness: " + str(top_fitness_2)
+
+	$CanvasLayer/Label.text = "Generation: " + str(generation) + "\nCurrent index: " + str(last_fought + 1) + "\nP1 fitness: " + format_decimal(last_fitness_1)  + " top: " + format_decimal(top_fitness_1) + "\nP2 fitness: " + format_decimal(last_fitness_2) + " top: " + format_decimal(top_fitness_2)
+
+func format_decimal(x: float) -> String:
+	return str(int(x * 10) / 10.0)

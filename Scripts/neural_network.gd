@@ -86,19 +86,25 @@ func solve(inputs: Array[float]) -> Array[float]:
 
 	return output
 
-func load_weights(weights: Array[float], biases: Array[float]) -> void:
-	var biasIndex := 0
+func load_weights(weight_string: String) -> void:
+	var network_parts := weight_string.split(";")
+
+	var weights := network_parts[0].split(",")
+	var biases := network_parts[1].split(",")
+
+	var weight_index := 0
+
+	for connector in connectors:
+		connector.weight = float(weights[weight_index])
+		weight_index += 1
+
+	var bias_index := 0
 
 	for i in range(1, layers.size()):
 		for node in layers[i].nodes:
-			node.bias = biases[biasIndex]
-			biasIndex += 1
+			node.bias = float(biases[bias_index])
+			bias_index += 1
 
-	var weightIndex := 0
-
-	for connector in connectors:
-		connector.weight = weights[weightIndex]
-		weightIndex += 1
 
 func save_weights() -> String:
 	var weights = ""
@@ -120,7 +126,7 @@ func clone() -> NeuralNetwork:
 	var cloned := NeuralNetwork.new(layers[0].nodes.size(), layers.size() - 2, layers[1].nodes.size(), layers[layers.size() - 1].nodes.size(), activation_function)
 
 	for connector_index in range(connectors.size()):
-		cloned.connectors[connector_index] = connectors[connector_index]
+		cloned.connectors[connector_index].weight = connectors[connector_index].weight
 
 	for i in range(1, layers.size()):
 		for node_index in range(layers[i].nodes.size()):

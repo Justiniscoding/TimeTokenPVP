@@ -17,6 +17,7 @@ rotation = -0.0027142758
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1731409064]
 position = Vector2(24, -7)
 script = ExtResource("4_i11iw")
+min_zoom = 0.4
 
 [node name="DeadZone" type="Area2D" parent="." unique_id=20549705]
 
@@ -26,13 +27,13 @@ shape = SubResource("RectangleShape2D_i11iw")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1722402572]
 
-[node name="New" type="Button" parent="CanvasLayer" unique_id=1972370356]
+[node name="Load" type="Button" parent="CanvasLayer" unique_id=1972370356]
 offset_left = 296.0
 offset_top = 5.0
 offset_right = 336.0
 offset_bottom = 27.0
 theme_override_font_sizes/font_size = 10
-text = "new"
+text = "load"
 
 [node name="Export" type="Button" parent="CanvasLayer" unique_id=2140322691]
 offset_left = 339.0

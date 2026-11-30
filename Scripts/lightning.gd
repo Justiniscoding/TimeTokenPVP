@@ -1,5 +1,7 @@
 extends Area2D
 
+var player: Node
+
 func _ready() -> void:
 	$AudioStreamPlayer.play()
 	$AnimatedSprite2D.play()
@@ -10,7 +12,7 @@ func _physics_process(_delta: float) -> void:
 	if has_overlapping_bodies():
 		for body in get_overlapping_bodies():
 			var playerNumber
-			if body.name == "Player" :
+			if body.name == "Player":
 				playerNumber = 1
 			else:
 				playerNumber = 2
@@ -24,4 +26,6 @@ func _physics_process(_delta: float) -> void:
 					body.stun.reset(45)
 
 	if not $AnimatedSprite2D.is_playing():
+		if not didStun:
+			player.misses += 1
 		queue_free()

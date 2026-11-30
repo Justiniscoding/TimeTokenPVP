@@ -8,7 +8,6 @@ func _ready() -> void:
 		Global.isMultiplayer = true
 		get_tree().change_scene_to_file("res://Scenes/MultiplayerGame.tscn"))
 	$"ai button".connect("button_down", func(): 
-		Global.isMultiplayer = true
 		get_tree().change_scene_to_file("res://Scenes/ai_game.tscn"))
 
 

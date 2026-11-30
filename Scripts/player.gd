@@ -51,6 +51,7 @@ enum Attacks {
 var facing = -1
 
 var ai_disabled = true
+var ai_jump_stop = true
 
 var ai_inputs = {
 	up = 0,
@@ -384,6 +385,7 @@ func _physics_process(delta: float) -> void:
 
 	if ai_disabled and Input.is_action_just_pressed("up" + inputNum) or ai_inputs.up > 0.5:
 		if is_on_floor() or canDoubleJump:
+			ai_jump_stop = true
 			var audio = AudioStreamPlayer.new()
 			audio.stream = jumpsound
 			add_child(audio)
@@ -403,7 +405,8 @@ func _physics_process(delta: float) -> void:
 			canDoubleJump = false
 			velocity.y = doubleJumpSize
 
-	if not is_on_floor() and (Input.is_action_just_released("up" + inputNum) and ai_disabled or not ai_disabled and ai_inputs.up < 0.5) and canDoubleJump:
+	if not is_on_floor() and (Input.is_action_just_released("up" + inputNum) and ai_disabled or not ai_disabled and ai_inputs.up < 0.5 and ai_jump_stop) and canDoubleJump:
+		ai_jump_stop = false
 		velocity.y *= 0.5
 
 	velocity.y += gravity * delta

@@ -9,6 +9,7 @@ class NeuralNode:
 
 	func _init(val: float) -> void:
 		value = val
+		bias = randfn(0.0, 0.5)
 
 class NeuralLayer:
 	var nodes: Array[NeuralNode]
@@ -26,7 +27,7 @@ class NeuralConnector:
 	var out_node: int
 
 	func _init(start: int, in_id: int, out_id: int) -> void:
-		weight = 1 - randf() * 2
+		weight = randfn(0.0, 0.5)
 
 		start_layer = start
 		in_node = in_id
@@ -98,3 +99,31 @@ func load_weights(weights: Array[float], biases: Array[float]) -> void:
 	for connector in connectors:
 		connector.weight = weights[weightIndex]
 		weightIndex += 1
+
+func save_weights() -> String:
+	var weights = ""
+
+	for connector in connectors:
+		weights += str(connector.weight) + ","
+
+	weights = weights.substr(0, len(weights) - 1) + ";"
+
+	for i in range(1, layers.size()):
+		for node in layers[i].nodes:
+			weights += str(node.bias) + ","
+
+	weights = weights.substr(0, len(weights) - 1)
+
+	return weights
+
+func clone() -> NeuralNetwork:
+	var cloned := NeuralNetwork.new(layers[0].nodes.size(), layers.size() - 2, layers[1].nodes.size(), layers[layers.size() - 1].nodes.size(), activation_function)
+
+	for connector_index in range(connectors.size()):
+		cloned.connectors[connector_index] = connectors[connector_index]
+
+	for i in range(1, layers.size()):
+		for node_index in range(layers[i].nodes.size()):
+			cloned.layers[i].nodes[node_index].bias = layers[i].nodes[node_index].bias
+
+	return cloned

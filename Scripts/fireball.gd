@@ -45,7 +45,7 @@ func _physics_process(delta: float) -> void:
 			middleAudio.stop()
 		playAudio(end, 10)
 		$AnimatedSprite2D.connect("animation_finished", func():
-			player.misses += 1
+			player.misses += 5
 			queue_free())
 		return
 
@@ -76,7 +76,7 @@ func _physics_process(delta: float) -> void:
 
 		$AnimatedSprite2D.connect("animation_finished", func():
 			if not did_hit:
-				player.misses += 1
+				player.misses += 5
 			queue_free())
 
 

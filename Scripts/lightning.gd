@@ -27,5 +27,7 @@ func _physics_process(_delta: float) -> void:
 
 	if not $AnimatedSprite2D.is_playing():
 		if not didStun:
-			player.misses += 1
+			player.misses += 2
+		else:
+			player.misses -= 10
 		queue_free()

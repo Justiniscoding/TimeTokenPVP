@@ -2,6 +2,7 @@ extends RigidBody2D
 
 var didStun = false
 var shootDirection
+var player
 
 func _ready() -> void:
 	lock_rotation = true
@@ -44,4 +45,6 @@ func _physics_process(delta: float) -> void:
 				Global.remove_hp(playerNumber, 3)
 				body.stun.reset(45)
 
+		if not didStun:
+			player.misses += 2
 		queue_free()

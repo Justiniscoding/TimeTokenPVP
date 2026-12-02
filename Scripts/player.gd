@@ -287,6 +287,7 @@ func fight():
 					icicle.shootDirection = -facing
 
 					icicle.position = position + Vector2(icicle.shootDirection * -8, -20)
+					icicle.player = self
 
 					if icicle.shootDirection < 0:
 						icicle.position.x += 20

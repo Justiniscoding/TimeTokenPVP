@@ -51,7 +51,7 @@ func _physics_process(delta: float) -> void:
 
 	if has_overlapping_bodies():
 		for body in get_overlapping_bodies():
-			if not body.name.begins_with("Player"):
+			if not body is CharacterBody2D:
 				continue
 
 			var playerNumber

@@ -210,7 +210,7 @@ func _ready() -> void:
 func getCollider():
 	if $Weapon.has_overlapping_bodies():
 		for body in $Weapon.get_overlapping_bodies():
-			if body.name.begins_with("Player") and not body.name == name:
+			if body is CharacterBody2D and body != self:
 				return body
 
 	return null
@@ -258,7 +258,7 @@ func fight():
 				didAttack = true
 
 				if Global.isMultiplayer:
-					var id = player.get_parent().name
+					var id = player.name
 					Global.emit("hitPlayer", id, 3, 1500 if $AnimatedSprite2D.flip_h else -1500, -1500, 0)
 				else:
 					Global.remove_hp(1 if inNum == 2 else 2, weapons["short" + pnum].damage)

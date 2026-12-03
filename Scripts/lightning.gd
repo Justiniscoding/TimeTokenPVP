@@ -16,6 +16,7 @@ func _physics_process(_delta: float) -> void:
 				playerNumber = 1
 			else:
 				playerNumber = 2
+
 			if not didStun:
 				didStun = true
 

@@ -26,6 +26,12 @@ func _ready() -> void:
 	Global.init_multiplayer()
 
 	$Button.connect("button_down", func():
+		for child in $OtherPlayers.get_children():
+			child.queue_free()
+
+		if player:
+			player.queue_free()
+
 		Global.set_process(false)
 		Global.socket.close()
 		Global.socket.connect_to_url($LineEdit.text, TLSOptions.client_unsafe())

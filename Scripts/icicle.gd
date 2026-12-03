@@ -31,7 +31,7 @@ func _physics_process(delta: float) -> void:
 		if body == self:
 			continue
 
-		if body.name.begins_with("Player"):
+		if body is CharacterBody2D:
 			var playerNumber = 1
 
 			if body.name == "Player2":

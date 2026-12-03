@@ -201,10 +201,6 @@ wss.on("connection", ws => {
 	})
 });
 
-setTimeout(() => {
-	throw new Error("It crashed!!");
-}, 5000);
-
 server.listen(8080, "0.0.0.0", () => {
     console.log(`Started server on port 8080 with host 0.0.0.0`);
 });

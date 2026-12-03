@@ -7,7 +7,7 @@ const INACTIVITY_TIMEOUT = 15
 
 const INPUT_NODES = 13
 const HIDDEN_LAYERS = 1
-const HIDDEN_NODES = 30
+const HIDDEN_NODES = 10
 const OUTPUT_NODES = 5
 
 class AiPlayer:
@@ -53,8 +53,8 @@ func _ready() -> void:
 	var master_bus = AudioServer.get_bus_index("Master")
 	AudioServer.set_bus_mute(master_bus, true) 
 
-	Global.playerNumber = 4
-	Global.player2Number = 3
+	Global.playerNumber = 3
+	Global.player2Number = 1
 
 	var p1 := player_scene.instantiate()
 	p1.name = "Player"
@@ -106,34 +106,22 @@ func calculate_nn() -> void:
 				projectile_dist = distance
 				projectile_coords = ($Player2.position - child.position) / Vector2(400.0, 400.0)
 	
-	var network_input: Array[float] = [
-		$Player2.position.x / 350.0,
-		$Player2.position.y / -200.0,
-		($Player2.position.x - $Player.position.x) / 300.0,
-		($Player2.position.y - $Player.position.y) / 300.0,
-		$Player2.velocity.x / 300.0,
-		$Player2.velocity.y / 1000.0,
-		1.0 if $Player2.canDoubleJump or $Player2.is_on_floor() else 0.0,
-		Global.p2hp / 100.0,
-		Global.p1hp / 100.0,
-		$Player2.weaponState / 3.0,
-		$Player.weaponState / 3.0,
-		projectile_coords.x,
-		projectile_coords.y,
-	]
+	# var network_input: Array[float] = [
+	# 	$Player2.position.x / 350.0,
+	# 	$Player2.position.y / -200.0,
+	# 	($Player2.position.x - $Player.position.x) / 300.0,
+	# 	($Player2.position.y - $Player.position.y) / 300.0,
+	# 	$Player2.velocity.x / 300.0,
+	# 	$Player2.velocity.y / 1000.0,
+	# 	1.0 if $Player2.canDoubleJump or $Player2.is_on_floor() else 0.0,
+	# 	Global.p2hp / 100.0,
+	# 	Global.p1hp / 100.0,
+	# 	$Player2.weaponState / 3.0,
+	# 	$Player.weaponState / 3.0,
+	# 	projectile_coords.x,
+	# 	projectile_coords.y,
+	# ]
 
-	var player_actions = [
-		Input.get_action_strength("right2"),
-		Input.get_action_strength("left2"),
-		Input.get_action_strength("up2"),
-		Input.get_action_strength("short2"),
-		Input.get_action_strength("range2")
-	]
-
-	training_data.push_back({
-		input = network_input,
-		output = player_actions
-	})
 
 	# var results = network2.solve(network_input)
 	#
@@ -158,7 +146,7 @@ func calculate_nn() -> void:
 				projectile_coords = ($Player.position - child.position) / Vector2(400.0, 400.0)
 	
 
-	network_input = [
+	var network_input = [
 		$Player.position.x / 350.0,
 		$Player.position.y / -200.0,
 		($Player.position.x - $Player2.position.x) / 300.0,
@@ -173,6 +161,19 @@ func calculate_nn() -> void:
 		projectile_coords.x,
 		projectile_coords.y
 	]
+
+	# var player_actions = [
+	# 	Input.get_action_strength("right1"),
+	# 	Input.get_action_strength("left1"),
+	# 	Input.get_action_strength("up1"),
+	# 	Input.get_action_strength("short1"),
+	# 	Input.get_action_strength("range1")
+	# ]
+
+	# training_data.push_back({
+	# 	input = network_input,
+	# 	output = player_actions
+	# })
 
 	var results = network.solve(network_input)
 
@@ -369,6 +370,9 @@ func _process(delta: float) -> void:
 		Engine.time_scale = 1
 	else:
 		Engine.time_scale = 1
+
+	if Input.is_action_just_pressed("Set1"):
+		reset_scene()
 
 	if reset_cooldown > 0:
 		reset_cooldown -= delta

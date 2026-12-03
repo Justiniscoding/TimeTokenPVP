@@ -69,6 +69,22 @@ region = Rect2(128, 192, 64, 64)
 atlas = ExtResource("7_3smsa")
 region = Rect2(192, 192, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgqql"]
+atlas = ExtResource("7_3smsa")
+region = Rect2(0, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkybt"]
+atlas = ExtResource("7_3smsa")
+region = Rect2(64, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
+atlas = ExtResource("7_3smsa")
+region = Rect2(128, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3smsa"]
+atlas = ExtResource("7_3smsa")
+region = Rect2(192, 256, 64, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_552og"]
 atlas = ExtResource("7_3smsa")
 region = Rect2(0, 0, 64, 64)
@@ -136,6 +152,23 @@ animations = [{
 }],
 "loop": 0,
 "name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgqql")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkybt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3wgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3smsa")
+}],
+"loop": 1,
+"name": &"4",
 "speed": 5.0
 }, {
 "frames": [{
@@ -208,7 +241,7 @@ sprite_frames = SubResource("SpriteFrames_xs5hf")
 visible = false
 position = Vector2(0, -14)
 sprite_frames = SubResource("SpriteFrames_xs5hf")
-animation = &"2"
+animation = &"4"
 
 [node name="Land Cast" type="RayCast2D" parent="." unique_id=47405453]
 position = Vector2(7, 16)

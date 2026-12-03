@@ -6,6 +6,7 @@ const origins = [
 ]
 
 const TIME_PER_FRAME = 0.1
+const LERP_SPEED = 0.15;
 
 var player_nums = [0, 1]
 var frame_timers = [0, 0]
@@ -25,7 +26,8 @@ func _process(delta: float) -> void:
 
 		if Input.is_action_just_pressed("down" + str(i + 1)):
 			if player_nums[i] == 0:
-				player_nums[i] = 4
+				pass
+				# player_nums[i] = 4
 			elif player_nums[i] == 2:
 				player_nums[i] = 3
 
@@ -33,8 +35,8 @@ func _process(delta: float) -> void:
 			if player_nums[i] > 0 and player_nums[i] < 3:
 				player_nums[i] -= 1
 
-			if player_nums[i] == 3:
-				player_nums[i] += 1
+			# if player_nums[i] == 3:
+			# 	player_nums[i] += 1
 
 		if Input.is_action_just_pressed("up" + str(i + 1)):
 			if player_nums[i] == 4:
@@ -46,11 +48,11 @@ func _process(delta: float) -> void:
 		var selected_node = get_node("Player" + str(i + 1) + " Selected")
 
 		if player_nums[i] < 3:
-			selected_node.position = origins[i] + Vector2(48 * player_nums[i], 0)
+			selected_node.position = lerp(selected_node.position, origins[i] + Vector2(48 * player_nums[i], 0), LERP_SPEED)
 		elif player_nums[i] == 3:
-			selected_node.position = origins[i] + Vector2(96, 54)
+			selected_node.position = lerp(selected_node.position, origins[i] + Vector2(96, 54), LERP_SPEED)
 		else:
-			selected_node.position = origins[i] + Vector2(0, 54)
+			selected_node.position = lerp(selected_node.position, origins[i] + Vector2(0, 54), LERP_SPEED)
 		
 		if player_nums[i] < 3:
 			clock_targets[i] = (11 + player_nums[i]) % 12

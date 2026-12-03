@@ -90,6 +90,46 @@ region = Rect2(960, 448, 320, 224)
 atlas = ExtResource("1_l5sol")
 region = Rect2(1280, 448, 320, 224)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_sdjf4"]
+atlas = ExtResource("1_l5sol")
+region = Rect2(0, 1120, 320, 224)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7t2r"]
+atlas = ExtResource("1_l5sol")
+region = Rect2(320, 1120, 320, 224)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4p5sv"]
+atlas = ExtResource("1_l5sol")
+region = Rect2(640, 1120, 320, 224)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hj2a4"]
+atlas = ExtResource("1_l5sol")
+region = Rect2(960, 1120, 320, 224)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyhpc"]
+atlas = ExtResource("1_l5sol")
+region = Rect2(1280, 1120, 320, 224)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iunuv"]
+atlas = ExtResource("1_l5sol")
+region = Rect2(1600, 1120, 320, 224)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dc1vk"]
+atlas = ExtResource("1_l5sol")
+region = Rect2(1920, 1120, 320, 224)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfpla"]
+atlas = ExtResource("1_l5sol")
+region = Rect2(2240, 1120, 320, 224)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4euht"]
+atlas = ExtResource("1_l5sol")
+region = Rect2(2560, 1120, 320, 224)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yt182"]
+atlas = ExtResource("1_l5sol")
+region = Rect2(2880, 1120, 320, 224)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_gab54"]
 animations = [{
 "frames": [{
@@ -151,6 +191,41 @@ animations = [{
 "loop": 0,
 "name": &"3",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sdjf4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7t2r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4p5sv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hj2a4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cyhpc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iunuv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dc1vk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfpla")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4euht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yt182")
+}],
+"loop": 0,
+"name": &"4",
+"speed": 10.0
 }]
 
 [node name="Win Screen" type="Node2D" unique_id=837130358]
@@ -165,6 +240,7 @@ color = Color(0.8, 0.12941177, 0.16862746, 1)
 position = Vector2(192, 123)
 sprite_frames = SubResource("SpriteFrames_xs5hf")
 animation = &"1"
+frame_progress = 0.61731106
 
 [node name="Front" type="AnimatedSprite2D" parent="." unique_id=74250985]
 position = Vector2(192, 123)

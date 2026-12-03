@@ -13,6 +13,9 @@ func _ready() -> void:
 
 	$Background.play(str(player_number))
 
+	if character_number == 4:
+		$Front.position.y += 35
+
 	await get_tree().create_timer(0.2).timeout
 	$Front.play(str(character_number))
 

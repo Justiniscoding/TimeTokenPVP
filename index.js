@@ -1,5 +1,7 @@
 import { randomUUID } from "crypto";
 import { WebSocketServer, WebSocket } from "ws";
+import { readFileSync } from "fs";
+import { createServer } from "https";
 
 function messageToText(event, ...args){
 	let text = event;
@@ -18,7 +20,7 @@ function emit(socket, event, ...args) {
 function publish(socket, group, event, ...args) {
 	for(let ws of rooms.get(group) ?? []){
 		if(socket != ws){
-			ws.emit(messageToText(event, ...args))
+			ws.send(messageToText(event, ...args))
 		}
 	}
 }
@@ -38,10 +40,6 @@ const players = {};
 const clients = new Map();
 const rooms = new Map();
 
-const wss = new WebSocketServer({
-	port: 8080,
-	host: "0.0.0.0"
-});
 
 // const server = Bun.serve({
 // 	fetch(req, server) {
@@ -132,6 +130,15 @@ function leaveRoom(ws, roomName){
 //	id: string
 // }
 
+const server = createServer({
+    cert: readFileSync("./fullchain.pem"),
+    key: readFileSync("./privkey.pem")
+});
+
+const wss = new WebSocketServer({
+    server
+});
+
 wss.on("connection", ws => {
 	ws.id = randomUUID();
 
@@ -179,6 +186,9 @@ wss.on("connection", ws => {
 			const hitClient = clients.get(args[0]);
 
 			if (hitClient) {
+                console.log("The hit client is of id " + hitClient);
+                console.log("Sending hit message with");
+                console.log(args);
 				emit(hitClient, "hit", ...args.slice(1));
 			}
 		}
@@ -191,4 +201,6 @@ wss.on("connection", ws => {
 	})
 });
 
-console.log(`Listening on server at http://${wss.options.host}:${wss.options.port}`);
+server.listen(8080, "0.0.0.0", () => {
+    console.log(`Started server on port 8080 with host 0.0.0.0`);
+});

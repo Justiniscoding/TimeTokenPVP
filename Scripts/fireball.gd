@@ -63,7 +63,7 @@ func _physics_process(delta: float) -> void:
 			did_hit = true
 
 			if Global.isMultiplayer:
-				Global.emit("hitPlayer", body.get_parent().name, 5, 400 * direction, 0, 0)
+				Global.emit("hitPlayer", body.name, 5, 400 * direction, 0, 0)
 			else:
 				Global.remove_hp(playerNumber, 3)
 				body.targetVel.x = 400 * direction

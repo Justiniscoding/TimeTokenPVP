@@ -35,6 +35,7 @@ func _ready() -> void:
 	middleAudio.bus = "SFX"
 	middleAudio.stream = middle
 	add_child(middleAudio)
+	add_to_group("projectiles")
 	middleAudio.play()
 
 func _physics_process(delta: float) -> void:

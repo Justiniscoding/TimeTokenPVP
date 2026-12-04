@@ -5,6 +5,7 @@ var player: Node
 func _ready() -> void:
 	$AudioStreamPlayer.play()
 	$AnimatedSprite2D.play()
+	add_to_group("projectiles")
 
 var didStun = false
 

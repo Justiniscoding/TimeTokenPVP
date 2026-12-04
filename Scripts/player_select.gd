@@ -5,10 +5,10 @@ const origins = [
 	Vector2(361, 144)
 ]
 
-const TIME_PER_FRAME = 0.1
+const TIME_PER_FRAME = 0.075
 const LERP_SPEED = 0.15;
 
-var player_nums = [0, 1]
+var player_nums = [Global.playerNumber - 1, Global.player2Number - 1]
 var frame_timers = [0, 0]
 var clock_frames = [0, 0]
 var clock_targets = [0, 0]
@@ -24,10 +24,15 @@ func _process(delta: float) -> void:
 			elif player_nums[i] == 4:
 				player_nums[i] -= 1
 
+		# for animation that you can't pick juan
+		var old_pnum = 0
+
 		if Input.is_action_just_pressed("down" + str(i + 1)):
 			if player_nums[i] == 0:
+				old_pnum = player_nums[i]
+				player_nums[i] = 4
 				pass
-				# player_nums[i] = 4
+
 			elif player_nums[i] == 2:
 				player_nums[i] = 3
 
@@ -35,8 +40,10 @@ func _process(delta: float) -> void:
 			if player_nums[i] > 0 and player_nums[i] < 3:
 				player_nums[i] -= 1
 
-			# if player_nums[i] == 3:
-			# 	player_nums[i] += 1
+			if player_nums[i] == 3:
+				old_pnum = player_nums[i]
+				player_nums[i] = 4
+				pass
 
 		if Input.is_action_just_pressed("up" + str(i + 1)):
 			if player_nums[i] == 4:
@@ -53,6 +60,10 @@ func _process(delta: float) -> void:
 			selected_node.position = lerp(selected_node.position, origins[i] + Vector2(96, 54), LERP_SPEED)
 		else:
 			selected_node.position = lerp(selected_node.position, origins[i] + Vector2(0, 54), LERP_SPEED)
+
+		# put back for animation purpose
+		if player_nums[i] == 4:
+			player_nums[i] = old_pnum
 		
 		if player_nums[i] < 3:
 			clock_targets[i] = (11 + player_nums[i]) % 12

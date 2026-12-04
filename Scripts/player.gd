@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
 var playerNumber: int = 1
+var myPosition
+var theirPosition
 
 var hammersmash = load("res://Sound Effects/hammersmash.mp3")
 var swordswipe  = load("res://Sound Effects/swordswipe.mp3")
@@ -135,6 +137,10 @@ var inNum = 1
 
 
 func _ready() -> void:
+	if name == "Player2" and Global.p2IsAI:
+		ai_disabled = false
+	else:
+		ai_disabled = true 
 	if not Global.isMultiplayer:
 		if name == "Player":
 			inputNum = str(1)
@@ -215,7 +221,96 @@ func getCollider():
 
 	return null
 
+	
+	
+func doAI():
+	var isOnFloat = false
+	var isNotOnPLatform = false
+	var isUnderPLatform = false
+	var attackMode = 0 #0=push, 1=range
+	ai_inputs.up = 0
+	ai_inputs.right = 0
+	ai_inputs.left = 0
+	ai_inputs.short = 0
+	ai_inputs.range = 0
 
+	
+	myPosition = position
+	theirPosition = get_parent().get_node("Player").position
+	
+	var deltaToLeftMap = 400 - abs(myPosition.x)
+	var deltaToRightMap = 210 - abs(myPosition.x)
+
+	
+	var deltaX = theirPosition.x - myPosition.x
+	var deltaY = theirPosition.y - myPosition.y
+	
+	var map = $"../Map 1"
+	var x = position.x - map.position.x
+	var y = position.y - map.position.y
+
+	if y > 0 and ((x > -233 and x < -124) or (x > 181 and x < 292)):
+		isUnderPLatform = true
+	
+	if myPosition.x > 415 or myPosition.x < -225:
+		isNotOnPLatform = true
+	
+	if abs(deltaX) > 50:
+		if playerNumber == 1 or playerNumber == 4:
+			attackMode = 1
+			
+	
+	if isNotOnPLatform:
+		ai_inputs.up = 1
+		if myPosition.x > 0 :
+			ai_inputs.left = 1
+		else:
+			ai_inputs.right = 1
+	else:		
+		if attackMode == 0:
+			if deltaY < -10 and !isUnderPLatform:
+				ai_inputs.up = 1
+	
+			if deltaX > 10:
+				ai_inputs.right = 1
+			elif deltaX < -10:
+				ai_inputs.left = 1
+		
+			if abs(deltaX) < 40 and weaponState == 0 and abs(deltaY) < 20:
+				ai_inputs.short = 1.0
+			elif playerNumber == 2 and abs(deltaX) > 130 and abs(deltaX) < 170:
+				ai_inputs.range = 1.0
+			elif playerNumber == 3 and abs(deltaX) > 100 and abs(deltaX) < 170 and !isUnderPLatform:
+				ai_inputs.range = 1.0
+
+				
+		else:
+			if playerNumber == 1:
+				if deltaY < -10 and !isUnderPLatform:
+					ai_inputs.up = 1
+				if abs(deltaY) < 20:
+					if deltaX > 0:
+						ai_inputs.right = 0.1
+					elif deltaX < 0:
+						ai_inputs.left = 0.1
+					ai_inputs.range = 1
+			if playerNumber == 4:
+				if deltaY < -10 and !isUnderPLatform:
+					ai_inputs.up = 1
+				if abs(deltaY) < 10:
+					if deltaX > 0:
+						ai_inputs.right = 0.1
+					elif deltaX < 0:
+						ai_inputs.left = 0.1
+					ai_inputs.range = 1
+				if deltaX < 75 and deltaX > 0 and deltaToLeftMap > 10:
+					ai_inputs.left = 1
+				elif deltaX > -75 and deltaX < 0 and deltaToRightMap > 10:
+					print(deltaToRightMap)
+					ai_inputs.right = 1
+				
+				
+	
 func fight():
 	if currentAttack == Attacks.NONE and weaponState == WeaponState.READY:
 		if ai_disabled and Input.is_action_just_pressed("short" + inputNum) or ai_inputs.short > 0.5:
@@ -333,6 +428,10 @@ func _physics_process(delta: float) -> void:
 		Engine.time_scale = 0.1
 	else:
 		Engine.time_scale = 1
+	
+	
+	if !ai_disabled:
+		doAI()
 	
 	if stun.can():
 		fight()

@@ -17,6 +17,8 @@ var socket: WebSocketPeer
 var music_volume = 1.0
 var sound_volume = 1.0
 
+var settings_config := ConfigFile.new()
+
 func update_volumes() -> void:
 	for i in range(2):
 		var volume = music_volume if i == 0 else sound_volume
@@ -26,6 +28,10 @@ func update_volumes() -> void:
 		else:
 			AudioServer.set_bus_mute(i + 1, false)
 			AudioServer.set_bus_volume_db(i + 1, linear_to_db(volume))
+
+	settings_config.set_value("audio", "music_volume", music_volume)
+	settings_config.set_value("audio", "sound_volume", sound_volume)
+	settings_config.save("user://settings.cfg")
 
 func remove_hp(playerNum: int, amount: int) -> void:
 	if playerNum == 1:
@@ -39,6 +45,17 @@ func player_won(player_number: int) -> void:
 	get_tree().change_scene_to_file("res://Scenes/win_screen.tscn")
 
 func _ready() -> void:
+	var err := settings_config.load("user://settings.cfg")
+
+	if err != OK:
+		settings_config.set_value("audio", "music_volume", 1.0)
+		settings_config.set_value("audio", "sound_volume", 1.0)
+		settings_config.save("user://settings.cfg")
+	else:
+		music_volume = settings_config.get_value("audio", "music_volume")
+		sound_volume = settings_config.get_value("audio", "sound_volume")
+
+	update_volumes()
 	set_process(false)
 
 func clear_events() -> void:

@@ -10,7 +10,7 @@ func get_time_token() -> void:
 		
 
 func use_time_token() -> void:
-	time_tokens = 0
+	time_tokens -= 1
 
 	$AnimationPlayer.play_section_backwards("move", time_tokens, time_tokens + 1)
 

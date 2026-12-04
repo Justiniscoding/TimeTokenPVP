@@ -1,15 +1,24 @@
 {
   "name": "timetokenpvp",
-  "module": "index.ts",
+  "version": "1.0.0",
+  "description": "To install dependencies:",
+  "main": "index.js",
   "type": "module",
-  "private": true,
   "scripts": {
-    "typecheck": "bun check"
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "devDependencies": {
-    "@types/bun": "latest"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Justiniscoding/TimeTokenPVP.git"
   },
-  "peerDependencies": {
-    "typescript": "^7"
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Justiniscoding/TimeTokenPVP/issues"
+  },
+  "homepage": "https://github.com/Justiniscoding/TimeTokenPVP#readme",
+  "dependencies": {
+    "ws": "^8.23.1"
   }
 }

@@ -5,3 +5,8 @@
 exports/
 
 node_modules
+<<<<<<< HEAD
+
+# files with saved neural networks
+*.txt
+*.pem

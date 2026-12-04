@@ -2,6 +2,7 @@ extends RigidBody2D
 
 var didStun = false
 var shootDirection
+var player
 
 func _ready() -> void:
 	lock_rotation = true
@@ -30,7 +31,7 @@ func _physics_process(delta: float) -> void:
 		if body == self:
 			continue
 
-		if body.name.begins_with("Player"):
+		if body is CharacterBody2D:
 			var playerNumber = 1
 
 			if body.name == "Player2":
@@ -39,9 +40,11 @@ func _physics_process(delta: float) -> void:
 			didStun = true
 
 			if Global.isMultiplayer:
-				Global.emit("hitPlayer", body.get_parent().name, 3, 0, 0, 45)
+				Global.emit("hitPlayer", body.name, 3, 0, 0, 45)
 			else:
 				Global.remove_hp(playerNumber, 3)
 				body.stun.reset(45)
 
+		if not didStun:
+			player.misses += 2
 		queue_free()

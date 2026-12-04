@@ -12,7 +12,7 @@ var icicleScene = preload("res://Scenes/icicle.tscn")
 var arrowScene = preload("res://Scenes/crossbow_arrow.tscn")
 
 var gravity = 800
-var speed = 250
+var speed = 250.0
 var jump = -400
 var doubleJumpSize = jump * 0.75
 
@@ -21,6 +21,8 @@ var addToSpriteName = ""
 var canDoubleJump = false
 
 var pnum
+
+var misses = 0
 
 class timer:
 	var time = 0
@@ -50,15 +52,26 @@ enum Attacks {
 
 var facing = -1
 
+var ai_disabled = true
+var ai_jump_stop = true
+
+var ai_inputs = {
+	up = 0,
+	right = 0,
+	left = 0,
+	short = 0,
+	range = 0,
+}
+
 var hasTime = false
 
 var currentAttack = Attacks.NONE
 
 enum WeaponState{
+	READY,
 	CHARGING,
 	ATTACKING,
-	COOLDOWN,
-	READY
+	COOLDOWN
 }
 
 var weapons = {
@@ -127,6 +140,7 @@ func _ready() -> void:
 			inputNum = str(1)
 			inNum = 1
 			playerNumber = Global.playerNumber
+			facing = 1
 		else:
 			inputNum = str(2)
 			inNum = 2
@@ -152,6 +166,21 @@ func _ready() -> void:
 		$"Weapon/Short Melee 1".disabled = false
 		$"Weapon/Short Melee 2".disabled = false
 		$"Weapon/Short Melee 3".disabled = false
+
+	# fix for p1 starting on wrong side
+	if name == "Player":
+		$AnimatedSprite2D.flip_h = true
+		$Weapon.scale.x = -1
+		$Weapon.position.x = 18
+		facing = 1
+
+		if playerNumber == 3:
+			$AnimatedSprite2D.position.x = 22
+
+		if playerNumber == 4:
+			$AnimatedSprite2D.offset.x = 15
+		else:
+			$AnimatedSprite2D.offset.x = 5
 	
 	# fixes shader param issue
 	$AnimatedSprite2D.material = $AnimatedSprite2D.material.duplicate()
@@ -181,7 +210,7 @@ func _ready() -> void:
 func getCollider():
 	if $Weapon.has_overlapping_bodies():
 		for body in $Weapon.get_overlapping_bodies():
-			if body.name.begins_with("Player") and not body.name == name:
+			if body is CharacterBody2D and body != self:
 				return body
 
 	return null
@@ -189,14 +218,14 @@ func getCollider():
 
 func fight():
 	if currentAttack == Attacks.NONE and weaponState == WeaponState.READY:
-		if Input.is_action_just_pressed("short" + inputNum):
+		if ai_disabled and Input.is_action_just_pressed("short" + inputNum) or ai_inputs.short > 0.5:
 			$AnimatedSprite2D.play("short" + pnum + addToSpriteName)
 			startup.reset(weapons["short" + pnum].charge)
 			currentAttack = Attacks.SHORT
 			weaponState = WeaponState.CHARGING
 			forcedDirection = 1 if $AnimatedSprite2D.flip_h else -1
 
-		if Input.is_action_just_pressed("range" + inputNum):
+		if ai_disabled and Input.is_action_just_pressed("range" + inputNum) or ai_inputs.range > 0.5:
 			$AnimatedSprite2D.play("range" + pnum + addToSpriteName)
 			startup.reset(weapons["range" + pnum].charge)
 			forcedDirection = 1 if $AnimatedSprite2D.flip_h else -1
@@ -229,7 +258,7 @@ func fight():
 				didAttack = true
 
 				if Global.isMultiplayer:
-					var id = player.get_parent().name
+					var id = player.name
 					Global.emit("hitPlayer", id, 3, 1500 if $AnimatedSprite2D.flip_h else -1500, -1500, 0)
 				else:
 					Global.remove_hp(1 if inNum == 2 else 2, weapons["short" + pnum].damage)
@@ -240,6 +269,7 @@ func fight():
 				didAttack = true
 				if playerNumber == 1:
 					var fireball = fireballScene.instantiate()
+					fireball.player = self
 					get_parent().add_child(fireball)
 
 					fireball.position = position + Vector2(facing * 20, -10)
@@ -247,6 +277,7 @@ func fight():
 					fireball.direction = facing
 				elif playerNumber == 2:
 					var lightning = lightningScene.instantiate()
+					lightning.player = self
 					get_parent().add_child(lightning)
 
 					lightning.position = position + Vector2(facing * 150, -30)
@@ -256,6 +287,7 @@ func fight():
 					icicle.shootDirection = -facing
 
 					icicle.position = position + Vector2(icicle.shootDirection * -8, -20)
+					icicle.player = self
 
 					if icicle.shootDirection < 0:
 						icicle.position.x += 20
@@ -275,6 +307,8 @@ func fight():
 
 	
 	if weaponState == WeaponState.ATTACKING and active.can():
+		if not didAttack:
+			misses += 1
 		didAttack = false
 		weaponState = WeaponState.COOLDOWN
 		if currentAttack == Attacks.SHORT:
@@ -303,7 +337,10 @@ func _physics_process(delta: float) -> void:
 	if stun.can():
 		fight()
 
-	var direction = Input.get_axis("left" + inputNum, "right" + inputNum) * speed
+	var direction = (ai_inputs.right - ai_inputs.left) * speed
+
+	if ai_disabled:
+		direction = Input.get_axis("left" + inputNum, "right" + inputNum) * speed 
 
 	if not stun.can():
 		direction = 0
@@ -353,8 +390,9 @@ func _physics_process(delta: float) -> void:
 		$Weapon.position.x = -4
 
 
-	if Input.is_action_just_pressed("up" + inputNum):
+	if ai_disabled and Input.is_action_just_pressed("up" + inputNum) or ai_inputs.up > 0.5:
 		if is_on_floor() or canDoubleJump:
+			ai_jump_stop = true
 			var audio = AudioStreamPlayer.new()
 			audio.stream = jumpsound
 			add_child(audio)
@@ -374,7 +412,8 @@ func _physics_process(delta: float) -> void:
 			canDoubleJump = false
 			velocity.y = doubleJumpSize
 
-	if not is_on_floor() and Input.is_action_just_released("up" + inputNum) and canDoubleJump:
+	if not is_on_floor() and (Input.is_action_just_released("up" + inputNum) and ai_disabled or not ai_disabled and ai_inputs.up < 0.5 and ai_jump_stop) and canDoubleJump:
+		ai_jump_stop = false
 		velocity.y *= 0.5
 
 	velocity.y += gravity * delta

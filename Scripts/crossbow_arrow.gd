@@ -21,11 +21,11 @@ func _process(delta: float) -> void:
 
 	if has_overlapping_bodies():
 		for body in get_overlapping_bodies():
-			if body.name.begins_with("Player"):
+			if body is CharacterBody2D:
 				var playerNumber = 1 if body.name == "Player" else 2
 
 				if Global.isMultiplayer:
-					Global.emit("hitPlayer", body.get_parent().name, damage, 1000 * direction, 0, 0)
+					Global.emit("hitPlayer", body.name, damage, 1000 * direction, 0, 0)
 				else:
 					Global.remove_hp(playerNumber, damage)
 					body.targetVel.x = 1000 * direction

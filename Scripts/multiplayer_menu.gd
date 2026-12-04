@@ -10,15 +10,33 @@ func createRoom() -> void:
 	var multiplayerRoom = multiplayerRoomScene.instantiate()
 	multiplayerRoom.init(roomName, joinRoom, true)
 	$GUI/OpenRooms.add_child(multiplayerRoom)
+
+	$GUI/VBoxContainer2/CreatRoom.disabled = true
 	
 func joinRoom(roomName: String) -> void:
-	print("here")
-	print(roomName)
+	Global.emit("joinRoom", roomName)
+
+func uuid() -> String:
+	var hex: Array[String] = ["a", "b", "c", "d", "e", "f", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+
+	var uuid_string := ""
+
+	for i in range(16):
+		uuid_string += hex.pick_random()
+	
+	return uuid_string
 
 func _ready() -> void:
-	$GUI/VBoxContainer/CreatRoom.connect("pressed", createRoom)
+	Global.init_multiplayer()
+
+	$GUI/VBoxContainer2/CreatRoom.connect("pressed", createRoom)
 
 	Global.on("createRoom", func(roomName):
 		var multiplayerRoom = multiplayerRoomScene.instantiate()
 		multiplayerRoom.init(roomName, joinRoom)
-		$GUI/OpenRooms.add_child(multiplayerRoom))
+		$GUI/OpenRooms.add_child(multiplayerRoom)
+
+	)
+
+	Global.on("selectCharacters", func():
+		get_tree().change_scene_to_file("res://Scenes/PlayerSelect.tscn"))

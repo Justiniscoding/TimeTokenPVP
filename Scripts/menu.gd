@@ -7,6 +7,8 @@ func _ready() -> void:
 	$"Multiplayer Button".connect("button_down", func(): 
 		Global.isMultiplayer = true
 		get_tree().change_scene_to_file("res://Scenes/MultiplayerGame.tscn"))
+	$"ai button".connect("button_down", func(): 
+		get_tree().change_scene_to_file("res://Scenes/ai_game.tscn"))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dt3u4b3370tff"]
+
+[ext_resource type="Script" uid="uid://cytvb7prsnabu" path="res://Scripts/ai_game.gd" id="1_n6jgx"]
+[ext_resource type="PackedScene" uid="uid://csqbyyg467xfp" path="res://Scenes/map_1.tscn" id="1_ss0th"]
+[ext_resource type="Script" uid="uid://bbldk7smspsne" path="res://Scripts/camera_2d.gd" id="4_i11iw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i11iw"]
+size = Vector2(2270, 446)
+
+[node name="AI Game" type="Node2D" unique_id=2139676014]
+script = ExtResource("1_n6jgx")
+
+[node name="Map 1" parent="." unique_id=850850135 instance=ExtResource("1_ss0th")]
+position = Vector2(-15, 0)
+rotation = -0.0027142758
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1731409064]
+position = Vector2(24, -7)
+script = ExtResource("4_i11iw")
+min_zoom = 0.4
+
+[node name="DeadZone" type="Area2D" parent="." unique_id=20549705]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeadZone" unique_id=849723686]
+position = Vector2(-57, 611)
+shape = SubResource("RectangleShape2D_i11iw")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1722402572]
+
+[node name="Load" type="Button" parent="CanvasLayer" unique_id=1972370356]
+offset_left = 296.0
+offset_top = 5.0
+offset_right = 336.0
+offset_bottom = 27.0
+theme_override_font_sizes/font_size = 10
+text = "load"
+
+[node name="Export" type="Button" parent="CanvasLayer" unique_id=2140322691]
+offset_left = 339.0
+offset_top = 4.0
+offset_right = 379.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 10
+text = "export"
+
+[node name="Replay" type="Button" parent="CanvasLayer" unique_id=1832759511]
+offset_left = 339.0
+offset_top = 28.0
+offset_right = 379.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 10
+text = "replay	"
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1352444259]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 8
+text = "info"

@@ -3,24 +3,31 @@ extends Node2D
 var timeTokenScene = preload("res://Scenes/TimeToken.tscn")
 var timePerToken = 10
 
-func _ready() -> void:
-	$Control/Renee.value = 100
-	$Control/Boris.value = 100
+var hide_mouse_timer = 0
 
+func _ready() -> void:
+	$"CanvasLayer/Health Bar1".init(Global.playerNumber - 1)
+	$"CanvasLayer/Health Bar2".init(Global.player2Number - 1)
+	$MainThemeLoopPlayer.play()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 	Global.connect("hpChange", hpChange)
 
-func hpChange(playerNum, _amount):
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		hide_mouse_timer = 2
+
+func hpChange(player_num, _amount):
 	var tween: Tween = get_tree().create_tween()
-	if playerNum == 2:
-		tween.tween_property($Control/Renee, "value", Global.p2hp, 0.5)
+	if player_num == 2:
+		tween.tween_property($"CanvasLayer/Health Bar2", "value", Global.p2hp, 0.5)
 		$Player2.modulate = Color8(255, 100, 100, 255)
 	
 		get_tree().create_timer(0.5).connect("timeout", func():
 			$Player2.modulate = Color8(255, 255, 255))
 	else:
-		tween.tween_property($Control/Boris, "value", Global.p1hp, 0.5)
+		tween.tween_property($"CanvasLayer/Health Bar1", "value", Global.p1hp, 0.5)
 		$Player.modulate = Color8(100, 100, 255)
 		get_tree().create_timer(0.5).connect("timeout", func():
 			$Player.modulate = Color8(255, 255, 255))
@@ -28,13 +35,19 @@ func hpChange(playerNum, _amount):
 
 	await tween.finished
 	if Global.p1hp <= 0:
-		get_tree().change_scene_to_file("res://Scenes/ReneeWins.tscn")
+		Global.player_won(2)
 	elif Global.p2hp <= 0:
-		get_tree().change_scene_to_file("res://Scenes/BorrisWins.tscn")
+		Global.player_won(1)
 
 var startDelay = 2
 
 func _process(delta: float) -> void:
+	if hide_mouse_timer > 0:
+		hide_mouse_timer -= delta
+
+		if hide_mouse_timer <= 0:
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
 	timePerToken -= delta
 	if timePerToken <= 0:
 		var timeToken = timeTokenScene.instantiate()
@@ -51,6 +64,6 @@ func _process(delta: float) -> void:
 	if $DeadZone.has_overlapping_bodies():
 		for body in $DeadZone.get_overlapping_bodies():
 			if body.name == "Player":
-				get_tree().change_scene_to_file("res://Scenes/ReneeWins.tscn")
+				Global.player_won(2)
 			if body.name == "Player2":
-				get_tree().change_scene_to_file("res://Scenes/BorrisWins.tscn")
+				Global.player_won(1)

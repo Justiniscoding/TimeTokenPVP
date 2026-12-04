@@ -13,6 +13,9 @@ var frame_timers = [0, 0]
 var clock_frames = [0, 0]
 var clock_targets = [0, 0]
 
+func _ready() -> void:
+	$AudioStreamPlayer2D.play()
+
 func _process(delta: float) -> void:
 	for i in range(0, 2):
 		if frame_timers[i] > 0:

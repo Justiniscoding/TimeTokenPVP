@@ -8,7 +8,7 @@ var hide_mouse_timer = 0
 func _ready() -> void:
 	$"CanvasLayer/Health Bar1".init(Global.playerNumber - 1)
 	$"CanvasLayer/Health Bar2".init(Global.player2Number - 1)
-
+	$MainThemeLoopPlayer.play()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 	Global.connect("hpChange", hpChange)

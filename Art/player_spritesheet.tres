@@ -1425,7 +1425,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"land1",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1442,7 +1442,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"land12",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1462,7 +1462,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"land2",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1482,7 +1482,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"land22",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,

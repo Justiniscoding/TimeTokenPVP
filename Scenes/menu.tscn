@@ -116,6 +116,7 @@ text = "Press Enter to Start"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1607523533]
 stream = ExtResource("1_1rerr")
+bus = &"Music"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1510580165]
 scale = Vector2(0.5, 0.5)
@@ -123,6 +124,7 @@ zoom = Vector2(1.2, 1.2)
 
 [node name="StartScene" type="Sprite2D" parent="." unique_id=993126360]
 texture = ExtResource("4_158mb")
+hframes = 4
 
 [node name="Button" type="Button" parent="." unique_id=1209993543]
 offset_left = -113.0
@@ -131,13 +133,6 @@ offset_right = -36.0
 offset_bottom = 66.0
 mouse_default_cursor_shape = 2
 flat = true
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1668835231]
-offset_left = -160.0
-offset_top = 94.0
-offset_right = -46.0
-offset_bottom = 134.0
-color = Color(0.21568628, 0.5803922, 0.43137255, 1)
 
 [node name="Multiplayer Button" type="Button" parent="." unique_id=1826405777]
 offset_left = -125.0

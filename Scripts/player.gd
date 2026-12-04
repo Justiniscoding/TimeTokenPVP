@@ -120,7 +120,7 @@ var weapons = {
 		charge = 7.75,
 		attack = 2.5,
 		cooldown = 50,
-		damage = 8
+		damage = 6
 	}
 }
 
@@ -238,9 +238,8 @@ func doAI():
 	myPosition = position
 	theirPosition = get_parent().get_node("Player").position
 	
-	var deltaToLeftMap = 400 - abs(myPosition.x)
-	var deltaToRightMap = 210 - abs(myPosition.x)
-
+	
+	
 	
 	var deltaX = theirPosition.x - myPosition.x
 	var deltaY = theirPosition.y - myPosition.y
@@ -248,6 +247,10 @@ func doAI():
 	var map = $"../Map 1"
 	var x = position.x - map.position.x
 	var y = position.y - map.position.y
+	
+	var deltaToLeftMap  = x - (-280)   
+	var deltaToRightMap = 310 - x
+
 
 	if y > 0 and ((x > -233 and x < -124) or (x > 181 and x < 292)):
 		isUnderPLatform = true
@@ -255,9 +258,11 @@ func doAI():
 	if myPosition.x > 415 or myPosition.x < -225:
 		isNotOnPLatform = true
 	
-	if abs(deltaX) > 50:
-		if playerNumber == 1 or playerNumber == 4:
-			attackMode = 1
+	if abs(deltaX) > 50 and playerNumber == 4:
+		attackMode = 1
+	
+	if playerNumber == 1 and abs(deltaX) > 100:
+		attackMode = 1
 			
 	
 	if isNotOnPLatform:
@@ -266,7 +271,32 @@ func doAI():
 			ai_inputs.left = 1
 		else:
 			ai_inputs.right = 1
-	else:		
+	else:	
+		for projectilesIncoming in get_tree().get_nodes_in_group("projectiles"):
+			if projectilesIncoming.player == self:
+				continue
+			
+			var XVelo = 0
+			if projectilesIncoming is RigidBody2D:
+				projectilesIncoming.linear_velocity.x	
+			elif "speed" in projectilesIncoming:
+				XVelo = projectilesIncoming.direction + projectilesIncoming.speed
+				
+			var dx = position.x - projectilesIncoming.position.x   # + means I'm to its right
+			var dy = position.y - projectilesIncoming.position.y
+			
+			var coming_at_me = XVelo != 0 and sign(XVelo) == sign(XVelo)
+			var level_with_me = abs(dy) < 30
+			if coming_at_me and level_with_me:
+				var frames_away = abs(dx) / abs(XVelo) * 60   
+				if frames_away < 20:
+					ai_inputs.up = 1  
+			
+		if isUnderPLatform:
+			if position.x > 0:
+				ai_inputs.left = 1
+			else :	
+				ai_inputs.right = 1
 		if attackMode == 0:
 			if deltaY < -10 and !isUnderPLatform:
 				ai_inputs.up = 1
@@ -276,7 +306,7 @@ func doAI():
 			elif deltaX < -10:
 				ai_inputs.left = 1
 		
-			if abs(deltaX) < 40 and weaponState == 0 and abs(deltaY) < 20:
+			if abs(deltaX) < 40 and weaponState == 0:
 				ai_inputs.short = 1.0
 			elif playerNumber == 2 and abs(deltaX) > 130 and abs(deltaX) < 170:
 				ai_inputs.range = 1.0
@@ -288,7 +318,7 @@ func doAI():
 			if playerNumber == 1:
 				if deltaY < -10 and !isUnderPLatform:
 					ai_inputs.up = 1
-				if abs(deltaY) < 20:
+				if abs(deltaY) <= 12:
 					if deltaX > 0:
 						ai_inputs.right = 0.1
 					elif deltaX < 0:
@@ -332,6 +362,7 @@ func fight():
 		if currentAttack == Attacks.SHORT:
 			active.reset(weapons["short" + pnum].attack)
 			var audio = AudioStreamPlayer.new()
+			audio.bus = "SFX"
 			if playerNumber == 1:
 				audio.stream = swordswipe
 				audio.volume_db = 5
@@ -394,6 +425,8 @@ func fight():
 					arrow.damage = weapons["range4"].damage
 
 					get_parent().add_child(arrow)
+					
+					arrow.player = self
 
 					arrow.position = position + Vector2(facing * 25, -4.5)
 
@@ -424,12 +457,6 @@ func _physics_process(delta: float) -> void:
 	active.update(delta)
 	stun.update(delta)
 
-	if Input.is_action_pressed("Set1"):
-		Engine.time_scale = 0.1
-	else:
-		Engine.time_scale = 1
-	
-	
 	if !ai_disabled:
 		doAI()
 	
@@ -493,6 +520,7 @@ func _physics_process(delta: float) -> void:
 		if is_on_floor() or canDoubleJump:
 			ai_jump_stop = true
 			var audio = AudioStreamPlayer.new()
+			audio.bus = "SFX"
 			audio.stream = jumpsound
 			add_child(audio)
 			audio.play()

@@ -1,13 +1,15 @@
 extends Area2D
 
 const speed = 550
-
 var direction = 1
 var damage = 0
+
+var player
 
 var startTimer = 0
 
 func _ready() -> void:
+	add_to_group("projectiles")
 	if direction == 1:
 		$Sprite2D.flip_h = true
 

@@ -8,6 +8,11 @@ func init(character_number: int) -> void:
 	texture_progress = texture_progress.duplicate()
 	texture_over = texture_over.duplicate()
 
+	if character_number == 1:
+		character_number = 0
+	elif character_number == 0:
+		character_number = 1
+
 	texture_under.region.position.x = 64 * character_number
 	texture_progress.region.position.x += 64 * character_number
 	texture_over.region.position.x = 64 * character_number

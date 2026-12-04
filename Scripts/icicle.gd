@@ -6,6 +6,7 @@ var player
 
 func _ready() -> void:
 	lock_rotation = true
+	add_to_group("projectiles")
 
 	var t = 0.4
 	var g = ProjectSettings.get_setting("physics/2d/default_gravity") * gravity_scale

@@ -9,11 +9,21 @@ const TIME_PER_FRAME = 0.075
 const LERP_SPEED = 0.15;
 
 var player_nums = [Global.playerNumber - 1, Global.player2Number - 1]
+var player_ready := [false, false]
 var frame_timers = [0, 0]
 var clock_frames = [0, 0]
 var clock_targets = [0, 0]
 
+var start_timer = 0
+
 func _ready() -> void:
+	Global.clear_events()
+
+	if Global.isMultiplayer:
+		player_nums = [0, 0]
+
+		Global.on("changeCharacter", func(character_number):
+			player_nums[1] = int(character_number))
 	$AudioStreamPlayer2D.play()
 
 func _process(delta: float) -> void:
@@ -21,41 +31,45 @@ func _process(delta: float) -> void:
 		if frame_timers[i] > 0:
 			frame_timers[i] -= delta
 
-		if Input.is_action_just_pressed("right" + str(i + 1)):
-			if player_nums[i] < 2:
-				player_nums[i] += 1
-			elif player_nums[i] == 4:
-				player_nums[i] -= 1
-
-		# for animation that you can't pick juan
-		var old_pnum = 0
-
-		if Input.is_action_just_pressed("down" + str(i + 1)):
-			if player_nums[i] == 0:
-				old_pnum = player_nums[i]
-				player_nums[i] = 4
-				pass
-
-			elif player_nums[i] == 2:
-				player_nums[i] = 3
-
-		if Input.is_action_just_pressed("left" + str(i + 1)):
-			if player_nums[i] > 0 and player_nums[i] < 3:
-				player_nums[i] -= 1
-
-			if player_nums[i] == 3:
-				old_pnum = player_nums[i]
-				player_nums[i] = 4
-				pass
-
-		if Input.is_action_just_pressed("up" + str(i + 1)):
-			if player_nums[i] == 4:
-				player_nums[i] = 0
-
-			if player_nums[i] == 3:
-				player_nums[i] = 2
-
+		var old_pnum = player_nums[i]
 		var selected_node = get_node("Player" + str(i + 1) + " Selected")
+
+		if Global.isMultiplayer and i == 0 or not Global.isMultiplayer:
+			if Input.is_action_just_pressed("right" + str(i + 1)) and not player_ready[i]:
+				if player_nums[i] < 2:
+					player_nums[i] += 1
+				elif player_nums[i] == 4:
+					player_nums[i] -= 1
+
+			if Input.is_action_just_pressed("down" + str(i + 1)) and not player_ready[i]:
+				if player_nums[i] == 0:
+					player_nums[i] = 4
+
+				elif player_nums[i] == 2:
+					player_nums[i] = 3
+
+			if Input.is_action_just_pressed("left" + str(i + 1)) and not player_ready[i]:
+				if player_nums[i] > 0 and player_nums[i] < 3:
+					player_nums[i] -= 1
+
+				if player_nums[i] == 3:
+					player_nums[i] = 4
+
+			if Input.is_action_just_pressed("up" + str(i + 1)) and not player_ready[i]:
+				if player_nums[i] == 4:
+					player_nums[i] = 0
+
+				if player_nums[i] == 3:
+					player_nums[i] = 2
+
+			if Input.is_action_just_pressed("short" + str(i + 1)):
+				player_ready[i] = !player_ready[i]
+				if player_ready[i]:
+					selected_node.pause()
+					selected_node.frame = 0
+				else:
+					selected_node.play()
+					player_ready[i] = false
 
 		if player_nums[i] < 3:
 			selected_node.position = lerp(selected_node.position, origins[i] + Vector2(48 * player_nums[i], 0), LERP_SPEED)
@@ -64,9 +78,14 @@ func _process(delta: float) -> void:
 		else:
 			selected_node.position = lerp(selected_node.position, origins[i] + Vector2(0, 54), LERP_SPEED)
 
-		# put back for animation purpose
+		selected_node.get_node("Checkmark").visible = player_ready[i]
+
+		# put back for juan animation purpose
 		if player_nums[i] == 4:
 			player_nums[i] = old_pnum
+
+		if Global.isMultiplayer and player_nums[i] != old_pnum:
+			Global.emit("changeCharacter", Global.room_name, player_nums[i])
 		
 		if player_nums[i] < 3:
 			clock_targets[i] = (11 + player_nums[i]) % 12
@@ -89,7 +108,15 @@ func _process(delta: float) -> void:
 
 		get_node("Player" + str(i + 1) + " TT").frame = clock_frames[i]
 
-	if Input.is_action_just_pressed("Set1"):
-		Global.playerNumber = player_nums[0] + 1
-		Global.player2Number = player_nums[1] + 1
-		get_tree().change_scene_to_file("res://Scenes/Countdown.tscn")
+	if player_ready[0] and player_ready[1]:
+		start_timer += delta
+
+		$Fade.color.a = start_timer / 3.0
+
+		if start_timer > 3.0:
+			Global.playerNumber = player_nums[0] + 1
+			Global.player2Number = player_nums[1] + 1
+			get_tree().change_scene_to_file("res://Scenes/game.tscn")
+	else:
+		start_timer = 0
+		$Fade.color.a = 0

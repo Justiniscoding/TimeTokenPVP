@@ -120,7 +120,7 @@ var weapons = {
 		charge = 7.75,
 		attack = 2.5,
 		cooldown = 50,
-		damage = 8
+		damage = 6
 	}
 }
 
@@ -248,8 +248,8 @@ func doAI():
 	var x = position.x - map.position.x
 	var y = position.y - map.position.y
 	
-	var deltaToLeftMap  = x - (-290)   
-	var deltaToRightMap = 337 - x
+	var deltaToLeftMap  = x - (-280)   
+	var deltaToRightMap = 310 - x
 
 
 	if y > 0 and ((x > -233 and x < -124) or (x > 181 and x < 292)):

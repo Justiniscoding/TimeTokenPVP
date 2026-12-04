@@ -424,12 +424,6 @@ func _physics_process(delta: float) -> void:
 	active.update(delta)
 	stun.update(delta)
 
-	if Input.is_action_pressed("Set1"):
-		Engine.time_scale = 0.1
-	else:
-		Engine.time_scale = 1
-	
-	
 	if !ai_disabled:
 		doAI()
 	

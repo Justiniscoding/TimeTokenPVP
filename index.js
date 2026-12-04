@@ -1,5 +1,5 @@
 import { randomUUID } from "crypto";
-import { WebSocketServer, WebSocket } from "ws";
+import { WebSocketServer } from "ws";
 import { readFileSync } from "fs";
 import { createServer } from "https";
 
@@ -183,7 +183,9 @@ wss.on("connection", ws => {
 		}else if(type == "joinRoom"){
 			leaveRoom(ws, "findRooms")
 			joinRoom(ws, args[0]);
-			shout(args[0], "selectCharacters");
+			shout(args[0], "selectCharacters", args[0]);
+		}else if(type == "changeCharacter"){
+			publish(ws, args[0], "changeCharacter", args[1]);
 		}
 
 

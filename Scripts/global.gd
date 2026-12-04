@@ -11,7 +11,9 @@ var playerNumber = 1
 var player2Number = 2
 
 var isMultiplayer = false
+var room_name := ""
 var socket: WebSocketPeer
+
 
 func remove_hp(playerNum: int, amount: int) -> void:
 	if playerNum == 1:
@@ -26,6 +28,9 @@ func player_won(player_number: int) -> void:
 
 func _ready() -> void:
 	set_process(false)
+
+func clear_events() -> void:
+	events.clear()
 
 func init_multiplayer():
 	isMultiplayer = true

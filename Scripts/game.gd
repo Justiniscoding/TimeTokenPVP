@@ -5,6 +5,16 @@ var timePerToken = 10
 
 var hide_mouse_timer = 0
 
+func pause_button():
+	if not $CanvasLayer/PopupMenu.visible:
+		Engine.time_scale = 0.0
+		$CanvasLayer/PopupMenu.show()
+	else:
+		$CanvasLayer/PopupMenu.hide()
+
+func change_sound(value: float, enabled: bool) -> void:
+	Global.
+
 func _ready() -> void:
 	$"CanvasLayer/Health Bar1".init(Global.playerNumber - 1)
 	$"CanvasLayer/Health Bar2".init(Global.player2Number - 1)
@@ -12,6 +22,16 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 	Global.connect("hpChange", hpChange)
+
+	$CanvasLayer/Pause.button_down.connect(pause_button)
+	$CanvasLayer/PopupMenu.popup_hide.connect(func(): 
+		Engine.time_scale = 1.0)
+
+	%"Music Slider".value_changed(func(value):
+		change_sound(value, false))
+
+	%"Sound Slider".value_changed(func(value):
+		change_sound(value, true))
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:

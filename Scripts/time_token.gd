@@ -21,6 +21,11 @@ func teleport() -> void:
 	isTeleporting = true
 	playerNode.get_node("AnimatedSprite2D").material.set_shader_parameter("enabled", true)
 
+	if playerNode.name == "Player":
+		get_parent().get_node("CanvasLayer/Super1").use_time_token()
+	else:
+		get_parent().get_node("CanvasLayer/Super2").use_time_token()
+
 func _process(delta: float) -> void:
 	if isTeleporting:
 		var time = playerNode.get_node("AnimatedSprite2D").material.get_shader_parameter("time")
@@ -40,23 +45,22 @@ func _process(delta: float) -> void:
 		debounce -= delta
 
 	if hasBeenPickedUp:
-		if playerNode.name == "Player":
-			if Input.is_action_just_released("down1") and not beenPlaced:
-				teleTo = playerNode.position
-				debounce = 0.5
-				beenPlaced = true
-			elif Input.is_action_just_released("down1") and beenPlaced and debounce < 0:
-				teleport()
-		else:
-			if Input.is_action_just_released("down2") and not beenPlaced:
-				teleTo = playerNode.position
-				beenPlaced = true
-				debounce = 0.5
-			elif Input.is_action_just_released("down2") and beenPlaced and debounce < 0:
-				teleport()
+		var pnum = "1" if playerNode.name == "Player" else "2"
+		var can_super = get_parent().get_node("CanvasLayer/Super" + pnum).can_super()
+
+		if Input.is_action_just_released("down" + pnum) and not beenPlaced and not can_super:
+			teleTo = playerNode.position
+			beenPlaced = true
+			debounce = 0.5
+		elif Input.is_action_just_released("down" + pnum) and beenPlaced and debounce < 0 and not can_super:
+			teleport()
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name.begins_with("Player"):
+		if body.name == "Player":
+			get_parent().get_node("CanvasLayer/Super1").get_time_token()
+		else:
+			get_parent().get_node("CanvasLayer/Super2").get_time_token()
 		hasBeenPickedUp = true
 		playerNode = body
 		$CollisionShape2D.set_deferred("disabled", true)

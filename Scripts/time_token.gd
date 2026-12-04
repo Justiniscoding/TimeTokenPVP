@@ -46,13 +46,12 @@ func _process(delta: float) -> void:
 
 	if hasBeenPickedUp:
 		var pnum = "1" if playerNode.name == "Player" else "2"
-		var can_super = get_parent().get_node("CanvasLayer/Super" + pnum).can_super()
 
-		if Input.is_action_just_released("down" + pnum) and not beenPlaced and not can_super:
+		if Input.is_action_just_released("down" + pnum) and not beenPlaced:
 			teleTo = playerNode.position
 			beenPlaced = true
 			debounce = 0.5
-		elif Input.is_action_just_released("down" + pnum) and beenPlaced and debounce < 0 and not can_super:
+		elif Input.is_action_just_released("down" + pnum) and beenPlaced and debounce < 0:
 			teleport()
 
 func _on_body_entered(body: Node2D) -> void:

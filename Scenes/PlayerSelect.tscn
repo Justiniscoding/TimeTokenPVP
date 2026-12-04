@@ -38,17 +38,12 @@ stereo = true
 [node name="Node2D" type="Node2D" unique_id=1929126962]
 script = ExtResource("1_5hknh")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=887116417]
-offset_right = 384.0
-offset_bottom = 256.0
-color = Color(0.21568628, 0.5803922, 0.43137255, 1)
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=598525295]
-position = Vector2(195, 119)
+position = Vector2(160, 112)
 texture = ExtResource("2_5hknh")
 
 [node name="Player1 Selected" type="AnimatedSprite2D" parent="." unique_id=1630994540]
-position = Vector2(195, 144)
+position = Vector2(160, 137)
 sprite_frames = SubResource("SpriteFrames_xs5hf")
 autoplay = "default"
 
@@ -58,7 +53,7 @@ position = Vector2(-111, 4)
 texture = ExtResource("4_4ph20")
 
 [node name="Player2 Selected" type="AnimatedSprite2D" parent="." unique_id=1013654234]
-position = Vector2(409, 144)
+position = Vector2(374, 137)
 sprite_frames = SubResource("SpriteFrames_xs5hf")
 autoplay = "default"
 frame_progress = 0.6778261
@@ -69,18 +64,14 @@ position = Vector2(-111, 4)
 texture = ExtResource("4_4ph20")
 
 [node name="Player1 TT" type="Sprite2D" parent="." unique_id=2108411109]
-position = Vector2(113, 186)
+position = Vector2(78, 179)
 texture = ExtResource("4_5hknh")
 hframes = 12
 
 [node name="Player2 TT" type="Sprite2D" parent="." unique_id=772596993]
-position = Vector2(277, 186)
+position = Vector2(242, 179)
 texture = ExtResource("4_5hknh")
 hframes = 12
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=733797725]
-position = Vector2(195, 124)
-zoom = Vector2(1.2, 1.2)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=423011076]
 stream = SubResource("AudioStreamWAV_5hknh")

@@ -1,8 +1,8 @@
 extends Node2D
 
 const origins = [
-	Vector2(195, 144),
-	Vector2(361, 144)
+	Vector2(160, 137),
+	Vector2(326, 137)
 ]
 
 const TIME_PER_FRAME = 0.075

@@ -231,18 +231,13 @@ animations = [{
 [node name="Win Screen" type="Node2D" unique_id=837130358]
 script = ExtResource("1_a00f1")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=637309635]
-offset_right = 392.0
-offset_bottom = 260.0
-color = Color(0.8, 0.12941177, 0.16862746, 1)
-
 [node name="Background" type="AnimatedSprite2D" parent="." unique_id=2037820962]
-position = Vector2(192, 123)
+position = Vector2(160, 112)
 sprite_frames = SubResource("SpriteFrames_xs5hf")
 animation = &"1"
 frame_progress = 0.61731106
 
 [node name="Front" type="AnimatedSprite2D" parent="." unique_id=74250985]
-position = Vector2(192, 123)
+position = Vector2(160, 104)
 sprite_frames = SubResource("SpriteFrames_gab54")
 animation = &"2"

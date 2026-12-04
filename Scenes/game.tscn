@@ -88,16 +88,16 @@ offset_bottom = 55.0
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -64.0
+offset_left = -67.0
 offset_top = 23.0
-offset_right = 0.0
+offset_right = -3.0
 offset_bottom = 55.0
 grow_horizontal = 0
 
 [node name="Super2" parent="CanvasLayer" unique_id=794497865 instance=ExtResource("4_h4fw4")]
-offset_left = 274.0
+offset_left = 208.0
 offset_top = -1.0
-offset_right = 274.0
+offset_right = 208.0
 offset_bottom = -1.0
 
 [node name="PopupMenu" type="PopupMenu" parent="CanvasLayer" unique_id=1497500546]
@@ -205,6 +205,7 @@ player2 = NodePath("../Player2")
 [node name="MainThemeLoopPlayer" type="AudioStreamPlayer2D" parent="." unique_id=441424644]
 position = Vector2(-1, 0)
 stream = ExtResource("5_1l0tm")
+bus = &"Music"
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=2044560202]
 offset_left = 4.0

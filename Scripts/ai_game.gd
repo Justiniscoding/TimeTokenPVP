@@ -106,21 +106,21 @@ func calculate_nn() -> void:
 				projectile_dist = distance
 				projectile_coords = ($Player2.position - child.position) / Vector2(400.0, 400.0)
 	
-	# var network_input: Array[float] = [
-	# 	$Player2.position.x / 350.0,
-	# 	$Player2.position.y / -200.0,
-	# 	($Player2.position.x - $Player.position.x) / 300.0,
-	# 	($Player2.position.y - $Player.position.y) / 300.0,
-	# 	$Player2.velocity.x / 300.0,
-	# 	$Player2.velocity.y / 1000.0,
-	# 	1.0 if $Player2.canDoubleJump or $Player2.is_on_floor() else 0.0,
-	# 	Global.p2hp / 100.0,
-	# 	Global.p1hp / 100.0,
-	# 	$Player2.weaponState / 3.0,
-	# 	$Player.weaponState / 3.0,
-	# 	projectile_coords.x,
-	# 	projectile_coords.y,
-	# ]
+	var network_input: Array[float] = [
+	 	$Player2.position.x / 350.0,
+	 	$Player2.position.y / -200.0,
+	 	($Player2.position.x - $Player.position.x) / 300.0,
+	 	($Player2.position.y - $Player.position.y) / 300.0,
+	 	$Player2.velocity.x / 300.0,
+	 	$Player2.velocity.y / 1000.0,
+	 	1.0 if $Player2.canDoubleJump or $Player2.is_on_floor() else 0.0,
+	 	Global.p2hp / 100.0,
+	 	Global.p1hp / 100.0,
+	 	$Player2.weaponState / 3.0,
+	 	$Player.weaponState / 3.0,
+	 	projectile_coords.x,
+	 	projectile_coords.y,
+	 ]
 
 
 	# var results = network2.solve(network_input)
@@ -145,8 +145,7 @@ func calculate_nn() -> void:
 				projectile_dist = distance
 				projectile_coords = ($Player.position - child.position) / Vector2(400.0, 400.0)
 	
-
-	var network_input = [
+	network_input = [
 		$Player.position.x / 350.0,
 		$Player.position.y / -200.0,
 		($Player.position.x - $Player2.position.x) / 300.0,

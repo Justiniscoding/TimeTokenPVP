@@ -6,7 +6,7 @@ var p1hp = 100
 var p2hp = 100
 
 var winning_player = 0
-
+var p2IsAI = true
 var playerNumber = 1
 var player2Number = 2
 
@@ -60,6 +60,9 @@ func emit(event_name: String, ...params):
 	for param in params:
 		text += "\n" + str(param)
 	socket.send_text(text)
+	
+func setIsP2AI(isAI: bool):
+	p2IsAI = isAI
 
 func _process(_delta: float) -> void:
 	socket.poll()

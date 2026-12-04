@@ -238,7 +238,9 @@ func doAI():
 	myPosition = position
 	theirPosition = get_parent().get_node("Player").position
 	
-	
+	var deltaToLeftMap = 400 - abs(myPosition.x)
+	var deltaToRightMap = 210 - abs(myPosition.x)
+
 	
 	var deltaX = theirPosition.x - myPosition.x
 	var deltaY = theirPosition.y - myPosition.y
@@ -250,10 +252,10 @@ func doAI():
 	if y > 0 and ((x > -233 and x < -124) or (x > 181 and x < 292)):
 		isUnderPLatform = true
 	
-	if myPosition.x > 415 or myPosition.x < -228:
+	if myPosition.x > 415 or myPosition.x < -225:
 		isNotOnPLatform = true
 	
-	if abs(deltaX) > 80:
+	if abs(deltaX) > 50:
 		if playerNumber == 1 or playerNumber == 4:
 			attackMode = 1
 			
@@ -283,7 +285,7 @@ func doAI():
 
 				
 		else:
-			if playerNumber == 1 or playerNumber == 4:
+			if playerNumber == 1:
 				if deltaY < -10 and !isUnderPLatform:
 					ai_inputs.up = 1
 				if abs(deltaY) < 20:
@@ -292,6 +294,21 @@ func doAI():
 					elif deltaX < 0:
 						ai_inputs.left = 0.1
 					ai_inputs.range = 1
+			if playerNumber == 4:
+				if deltaY < -10 and !isUnderPLatform:
+					ai_inputs.up = 1
+				if abs(deltaY) < 10:
+					if deltaX > 0:
+						ai_inputs.right = 0.1
+					elif deltaX < 0:
+						ai_inputs.left = 0.1
+					ai_inputs.range = 1
+				if deltaX < 75 and deltaX > 0 and deltaToLeftMap > 10:
+					ai_inputs.left = 1
+				elif deltaX > -75 and deltaX < 0 and deltaToRightMap > 10:
+					print(deltaToRightMap)
+					ai_inputs.right = 1
+				
 				
 	
 func fight():

@@ -19,6 +19,7 @@ var did_hit = false
 
 func playAudio(stream, db):
 	var audio = AudioStreamPlayer.new()
+	audio.bus = "SFX"
 	audio.stream = stream
 	audio.volume_db = db
 	add_child(audio)
@@ -31,6 +32,7 @@ func _ready() -> void:
 	await $AnimatedSprite2D.animation_finished
 	$AnimatedSprite2D.play("roll")
 	middleAudio = AudioStreamPlayer.new()
+	middleAudio.bus = "SFX"
 	middleAudio.stream = middle
 	add_child(middleAudio)
 	middleAudio.play()

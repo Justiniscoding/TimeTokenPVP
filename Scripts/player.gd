@@ -332,6 +332,7 @@ func fight():
 		if currentAttack == Attacks.SHORT:
 			active.reset(weapons["short" + pnum].attack)
 			var audio = AudioStreamPlayer.new()
+			audio.bus = "SFX"
 			if playerNumber == 1:
 				audio.stream = swordswipe
 				audio.volume_db = 5
@@ -487,6 +488,7 @@ func _physics_process(delta: float) -> void:
 		if is_on_floor() or canDoubleJump:
 			ai_jump_stop = true
 			var audio = AudioStreamPlayer.new()
+			audio.bus = "SFX"
 			audio.stream = jumpsound
 			add_child(audio)
 			audio.play()

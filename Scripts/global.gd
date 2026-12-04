@@ -14,6 +14,18 @@ var isMultiplayer = false
 var room_name := ""
 var socket: WebSocketPeer
 
+var music_volume = 1.0
+var sound_volume = 1.0
+
+func update_volumes() -> void:
+	for i in range(2):
+		var volume = music_volume if i == 0 else sound_volume
+
+		if volume <= 0.01:
+			AudioServer.set_bus_mute(i + 1, true)
+		else:
+			AudioServer.set_bus_mute(i + 1, false)
+			AudioServer.set_bus_volume_db(i + 1, linear_to_db(volume))
 
 func remove_hp(playerNum: int, amount: int) -> void:
 	if playerNum == 1:

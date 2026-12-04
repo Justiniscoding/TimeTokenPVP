@@ -84,6 +84,7 @@ zoom = Vector2(1.2, 1.2)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=423011076]
 stream = SubResource("AudioStreamWAV_5hknh")
+bus = &"Music"
 
 [node name="Fade" type="ColorRect" parent="." unique_id=1286095359]
 offset_right = 382.0

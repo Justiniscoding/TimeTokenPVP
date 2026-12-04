@@ -7,8 +7,8 @@ var p2hp = 100
 
 var winning_player = 0
 
-var playerNumber = 4
-var player2Number = 1
+var playerNumber = 1
+var player2Number = 2
 
 var isMultiplayer = false
 var socket: WebSocketPeer
@@ -32,7 +32,7 @@ func init_multiplayer():
 
 	socket = WebSocketPeer.new()
 
-	var wsUrl = "ws://localhost:8080"
+	var wsUrl = "wss://localhost:8080"
 
 	if OS.has_feature("web"):
 		wsUrl = "ws://localhost:8080"
@@ -75,6 +75,10 @@ func _process(_delta: float) -> void:
 				if events.has(title):
 					for callback in events[title]:
 						callback.callv(content.slice(1))
+	if state == WebSocketPeer.STATE_CLOSED:
+		if socket.get_close_code() != -1:
+			print("[[ERROR]]: socket closed with code ", socket.get_close_code())
+		set_process(false)
 
 # all this is just to make sure players get removed in multiplayer and don't persist
 func _notification(what: int) -> void:

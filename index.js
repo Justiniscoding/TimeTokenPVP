@@ -25,6 +25,12 @@ function publish(socket, group, event, ...args) {
 	}
 }
 
+function shout(group, event, ...args) {
+	for(let ws of rooms.get(group) ?? []){
+		ws.send(messageToText(event, ...args))
+	}
+}
+
 // const rooms = {};
 
 // interface PlayerPositions {
@@ -141,25 +147,26 @@ const wss = new WebSocketServer({
 
 wss.on("connection", ws => {
 	ws.id = randomUUID();
+	clients.set(ws.id, ws);
 
 	console.log("Connection received from " + ws.id);
 
-	const playerX = Math.floor(Math.random() * 250);
-	const playerY = -50;
-	const playerNumber = Math.floor(Math.random() * 4) + 1;
+	joinRoom(ws, "findRooms")
 
-	clients.set(ws.id, ws);
-
-	emit(ws, "inGame", playerNumber, playerX, playerY)
-
-	for(let playerId in players){
-		emit(ws, "newPlayer", playerId, players[playerId]?.playerNumber, players[playerId]?.x, players[playerId]?.y);
-	}
-
-	players[ws.id] = {x: playerX, y: playerY, playerNumber};
-
-	joinRoom(ws, "game");
-	publish(ws, "game", "newPlayer", ws.id, playerNumber, playerX, playerY);
+	// const playerX = Math.floor(Math.random() * 250);
+	// const playerY = -50;
+	// const playerNumber = Math.floor(Math.random() * 4) + 1;
+	//
+	// emit(ws, "inGame", playerNumber, playerX, playerY)
+	//
+	// for(let playerId in players){
+	// 	emit(ws, "newPlayer", playerId, players[playerId]?.playerNumber, players[playerId]?.x, players[playerId]?.y);
+	// }
+	//
+	// players[ws.id] = {x: playerX, y: playerY, playerNumber};
+	//
+	// joinRoom(ws, "game");
+	// publish(ws, "game", "newPlayer", ws.id, playerNumber, playerX, playerY);
 
 	ws.on("message", data => {
 		const message = data.toString();
@@ -168,18 +175,19 @@ wss.on("connection", ws => {
 		const type = messageParts[0];
 		const args = messageParts.slice(1);
 
-		// if(type == "createRoom"){
-		// 	publish(ws, "findRooms", "createRoom", args[0]);
-		// 	ws.subscribe(args[0] as string)
-		// 	rooms.push();
-		// }else if(type == "joinRoom"){
-		// 	ws.subscribe(args[0] as string);
-		// 	ws.unsubscribe("findRooms");
-		// 	publish(ws, args[0] as string, "gameStart");
-		// }else if(type == "move"){
-		// 	publish(ws, ws.subscriptions[0] ?? "", "move", ...args);
-		// }
+		// ------ DUEL LOGIC ---------
+		if(type == "createRoom"){
+			publish(ws, "findRooms", "createRoom", args[0]);
+			leaveRoom(ws, "findRooms");
+			joinRoom(ws, args[0]);
+		}else if(type == "joinRoom"){
+			leaveRoom(ws, "findRooms")
+			joinRoom(ws, args[0]);
+			shout(args[0], "selectCharacters");
+		}
 
+
+		// ------ GAME LOGIC -------
 		if (type == "playerMove") {
 			publish(ws, "game", "playerMove", ws.id, ...args);
 		} else if (type == "hitPlayer") {

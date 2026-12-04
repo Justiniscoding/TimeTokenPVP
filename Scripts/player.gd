@@ -253,8 +253,10 @@ func doAI():
 	if myPosition.x > 415 or myPosition.x < -228:
 		isNotOnPLatform = true
 	
-	if abs(deltaX) > 80 and playerNumber == 1:
-		attackMode = 1
+	if abs(deltaX) > 80:
+		if playerNumber == 1 or playerNumber == 4:
+			attackMode = 1
+			
 	
 	if isNotOnPLatform:
 		ai_inputs.up = 1
@@ -274,8 +276,14 @@ func doAI():
 		
 			if abs(deltaX) < 40 and weaponState == 0 and abs(deltaY) < 20:
 				ai_inputs.short = 1.0
+			elif playerNumber == 2 and abs(deltaX) > 130 and abs(deltaX) < 170:
+				ai_inputs.range = 1.0
+			elif playerNumber == 3 and abs(deltaX) > 100 and abs(deltaX) < 170 and !isUnderPLatform:
+				ai_inputs.range = 1.0
+
+				
 		else:
-			if playerNumber == 1:
+			if playerNumber == 1 or playerNumber == 4:
 				if deltaY < -10 and !isUnderPLatform:
 					ai_inputs.up = 1
 				if abs(deltaY) < 20:

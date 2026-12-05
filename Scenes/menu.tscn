@@ -2,150 +2,43 @@
 
 [ext_resource type="AudioStream" uid="uid://oyehbj16pdlg" path="res://Music/TitleTheme - 2026-11-15, 12.19 AM.wav" id="1_1rerr"]
 [ext_resource type="Script" uid="uid://cp1al4vk33hi8" path="res://Scripts/menu.gd" id="1_xhh6f"]
-[ext_resource type="Texture2D" uid="uid://c0x4hvy5mhgw1" path="res://Art/Time Token.png" id="2_cayip"]
 [ext_resource type="Texture2D" uid="uid://bx613aaaryoks" path="res://Art/Start Scene.png" id="4_158mb"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_158mb"]
-atlas = ExtResource("2_cayip")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wwsa2"]
-atlas = ExtResource("2_cayip")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jsrd8"]
-atlas = ExtResource("2_cayip")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wbdvm"]
-atlas = ExtResource("2_cayip")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q3rjx"]
-atlas = ExtResource("2_cayip")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6swd7"]
-atlas = ExtResource("2_cayip")
-region = Rect2(160, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7qvly"]
-atlas = ExtResource("2_cayip")
-region = Rect2(192, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rfqti"]
-atlas = ExtResource("2_cayip")
-region = Rect2(224, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g8i7c"]
-atlas = ExtResource("2_cayip")
-region = Rect2(256, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_23t3j"]
-atlas = ExtResource("2_cayip")
-region = Rect2(288, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8ph6h"]
-atlas = ExtResource("2_cayip")
-region = Rect2(320, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5ti5v"]
-atlas = ExtResource("2_cayip")
-region = Rect2(352, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_8vehc"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_158mb")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wwsa2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jsrd8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wbdvm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q3rjx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6swd7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7qvly")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rfqti")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g8i7c")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_23t3j")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8ph6h")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5ti5v")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 1.0
-}]
 
 [node name="Menu" type="Node2D" unique_id=1605334410]
 script = ExtResource("1_xhh6f")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=178168030]
-position = Vector2(0, -1)
-sprite_frames = SubResource("SpriteFrames_8vehc")
-autoplay = "default"
-frame = 3
-frame_progress = 0.12888095
-
-[node name="Label" type="Label" parent="." unique_id=1198176510]
-offset_left = -69.0
-offset_top = -45.0
-offset_right = 81.0
-offset_bottom = -22.0
-text = "Press Enter to Start"
-
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1607523533]
 stream = ExtResource("1_1rerr")
-bus = &"Music"
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1510580165]
-scale = Vector2(0.5, 0.5)
-zoom = Vector2(1.2, 1.2)
 
 [node name="StartScene" type="Sprite2D" parent="." unique_id=993126360]
+position = Vector2(160, 112)
 texture = ExtResource("4_158mb")
 hframes = 4
 
-[node name="Button" type="Button" parent="." unique_id=1209993543]
-offset_left = -113.0
-offset_top = 36.0
-offset_right = -36.0
-offset_bottom = 66.0
+[node name="Play" type="Button" parent="." unique_id=1209993543]
+offset_left = 104.0
+offset_top = 114.0
+offset_right = 196.0
+offset_bottom = 144.0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="Multiplayer Button" type="Button" parent="." unique_id=1826405777]
-offset_left = -125.0
-offset_top = 66.0
-offset_right = -27.0
-offset_bottom = 97.0
-text = "multiplayer"
+[node name="Online" type="Button" parent="." unique_id=1626012902]
+offset_left = 92.0
+offset_top = 152.0
+offset_right = 214.0
+offset_bottom = 179.0
+mouse_default_cursor_shape = 2
+flat = true
 
-[node name="ai button" type="Button" parent="." unique_id=2060086058]
-offset_left = 86.0
-offset_top = 3.0
-offset_right = 139.0
-offset_bottom = 34.0
-text = "ai	"
+[node name="Tutorial" type="Button" parent="." unique_id=1215162374]
+offset_left = 90.0
+offset_top = 186.0
+offset_right = 215.0
+offset_bottom = 219.0
+mouse_default_cursor_shape = 2
+flat = true
 
-[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=945307871]
+
+[connection signal="button_down" from="Play" to="." method="_on_button_button_down"]

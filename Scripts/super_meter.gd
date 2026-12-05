@@ -1,6 +1,6 @@
 extends Control
 
-var time_tokens := 0
+var time_tokens := 2
 
 func get_time_token() -> void:
 	if time_tokens != 3:

@@ -4,6 +4,10 @@ var playerNumber: int = 1
 var myPosition
 var theirPosition
 
+var last_melee_hit_frame = -1000
+var recent_hits = []
+var backing_off = false
+
 var hammersmash = load("res://Sound Effects/hammersmash.mp3")
 var swordswipe  = load("res://Sound Effects/swordswipe.mp3")
 var jumpsound  = load("res://Sound Effects/lumora_studios-pixel-jump-319167.mp3")
@@ -228,6 +232,8 @@ func doAI():
 	var isNotOnPLatform = false
 	var isUnderPLatform = false
 	var attackMode = 0 #0=push, 1=range
+	var waitAndStrike = false
+	var continueRange
 	ai_inputs.up = 0
 	ai_inputs.right = 0
 	ai_inputs.left = 0
@@ -237,7 +243,6 @@ func doAI():
 	
 	myPosition = position
 	theirPosition = get_parent().get_node("Player").position
-	
 	
 	
 	
@@ -261,9 +266,31 @@ func doAI():
 	if abs(deltaX) > 50 and playerNumber == 4:
 		attackMode = 1
 	
+	var now = Engine.get_physics_frames()
+	if now - last_melee_hit_frame <= 1:
+		if recent_hits.is_empty() or recent_hits.back() != last_melee_hit_frame:
+			recent_hits.append(last_melee_hit_frame)
+	recent_hits = recent_hits.filter(func(f): return now - f < 120)
+
+	if recent_hits.size() >= 2 and playerNumber == 2:
+		backing_off = true
+
+	if backing_off:
+		attackMode = 1
+		
 	if playerNumber == 1 and abs(deltaX) > 100:
 		attackMode = 1
-			
+	var them = get_parent().get_node("Player")
+	var my_vx = velocity.x
+	var their_vx = them.velocity.x
+
+	var chasing = abs(my_vx) > 20 and sign(deltaX) == sign(my_vx)         
+	var same_direction = sign(their_vx) == sign(my_vx)
+	var same_speed = abs(abs(their_vx) - abs(my_vx)) < 15
+	var will_run_into_it = abs(deltaX) < 150 and abs(deltaY) < 20           
+
+	if playerNumber == 2 and weaponState == 0 and chasing and same_direction and same_speed and will_run_into_it:
+		waitAndStrike = true
 	
 	if isNotOnPLatform:
 		ai_inputs.up = 1
@@ -278,26 +305,30 @@ func doAI():
 			
 			var XVelo = 0
 			if projectilesIncoming is RigidBody2D:
-				projectilesIncoming.linear_velocity.x	
+				XVelo = projectilesIncoming.linear_velocity.x	
 			elif "speed" in projectilesIncoming:
 				XVelo = projectilesIncoming.direction + projectilesIncoming.speed
 				
-			var dx = position.x - projectilesIncoming.position.x   # + means I'm to its right
+			var dx = position.x - projectilesIncoming.position.x
 			var dy = position.y - projectilesIncoming.position.y
 			
-			var coming_at_me = XVelo != 0 and sign(XVelo) == sign(XVelo)
+			var coming_at_me = XVelo != 0 and sign(XVelo) == sign(dx)
 			var level_with_me = abs(dy) < 30
 			if coming_at_me and level_with_me:
 				var frames_away = abs(dx) / abs(XVelo) * 60   
 				if frames_away < 20:
 					ai_inputs.up = 1  
 			
-		if isUnderPLatform:
-			if position.x > 0:
-				ai_inputs.left = 1
-			else :	
-				ai_inputs.right = 1
-		if attackMode == 0:
+		#if isUnderPLatform:
+			#if position.x > 0:
+				#ai_inputs.left = 1
+			#else :	
+				#ai_inputs.right = 1
+		if waitAndStrike:
+			ai_inputs.left = 0
+			ai_inputs.right = 0
+			ai_inputs.range = 1.0
+		elif attackMode == 0:
 			if deltaY < -10 and !isUnderPLatform:
 				ai_inputs.up = 1
 	
@@ -306,14 +337,16 @@ func doAI():
 			elif deltaX < -10:
 				ai_inputs.left = 1
 		
-			if abs(deltaX) < 40 and weaponState == 0:
+			if (abs(deltaX) < 40 and weaponState == 0) or (playerNumber == 3 and abs(deltaX) < 60 and weaponState == 0):
+				if deltaX > 0:
+					ai_inputs.right = 0.1
+				else:
+					ai_inputs.left = 0.1
 				ai_inputs.short = 1.0
 			elif playerNumber == 2 and abs(deltaX) > 130 and abs(deltaX) < 170:
 				ai_inputs.range = 1.0
 			elif playerNumber == 3 and abs(deltaX) > 100 and abs(deltaX) < 170 and !isUnderPLatform:
 				ai_inputs.range = 1.0
-
-				
 		else:
 			if playerNumber == 1:
 				if deltaY < -10 and !isUnderPLatform:
@@ -336,8 +369,17 @@ func doAI():
 				if deltaX < 75 and deltaX > 0 and deltaToLeftMap > 10:
 					ai_inputs.left = 1
 				elif deltaX > -75 and deltaX < 0 and deltaToRightMap > 10:
-					print(deltaToRightMap)
 					ai_inputs.right = 1
+			if playerNumber == 2:
+				var room_behind = deltaToLeftMap if deltaX > 0 else deltaToRightMap
+				if abs(deltaX) < 200 and room_behind > 30:
+					if deltaX > 0:
+						ai_inputs.left = 1
+					else:
+						ai_inputs.right = 1
+				else:
+					backing_off = false
+					recent_hits.clear()
 				
 				
 	
@@ -390,6 +432,7 @@ func fight():
 					Global.remove_hp(1 if inNum == 2 else 2, weapons["short" + pnum].damage)
 					player.targetVel.y = -1500
 					player.targetVel.x = 1500 if $AnimatedSprite2D.flip_h else -1500
+					player.last_melee_hit_frame = Engine.get_physics_frames()
 		else:
 			if not didAttack:
 				didAttack = true

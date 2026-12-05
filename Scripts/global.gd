@@ -70,9 +70,6 @@ func init_multiplayer():
 
 	var wsUrl = "wss://24.141.80.54:8080"
 
-	if OS.has_feature("web"):
-		wsUrl = "ws://localhost:8080"
-
 	var error = socket.connect_to_url(wsUrl, TLSOptions.client_unsafe())
 
 	if error == OK:

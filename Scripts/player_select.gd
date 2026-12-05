@@ -144,6 +144,7 @@ func _process(delta: float) -> void:
 				get_tree().change_scene_to_file("res://Scenes/MultiplayerGame.tscn")
 				Global.emit("starting", Global.room_name)
 			else:
+				Global.p2IsAI = $CheckBox.button_pressed
 				get_tree().change_scene_to_file("res://Scenes/game.tscn")
 	else:
 		start_timer = 0

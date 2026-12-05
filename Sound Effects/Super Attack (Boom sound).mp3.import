@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dmdoy0iao4cxn"
+path="res://.godot/imported/Super Attack (Boom sound).mp3-61e14acaa7bd2df56fd9ef5338878dad.mp3str"
+
+[deps]
+
+source_file="res://Sound Effects/Super Attack (Boom sound).mp3"
+dest_files=["res://.godot/imported/Super Attack (Boom sound).mp3-61e14acaa7bd2df56fd9ef5338878dad.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

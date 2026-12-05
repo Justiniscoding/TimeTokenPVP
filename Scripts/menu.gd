@@ -23,7 +23,6 @@ func _process(delta: float) -> void:
 		$StartScene.frame = 3
 
 	if Input.is_action_just_pressed("Set1"):
-		print("enter")
 		$AudioStreamPlayer2D.stop()
 		get_tree().change_scene_to_file("res://Scenes/PlayerSelect.tscn")
 	pass

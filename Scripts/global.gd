@@ -68,7 +68,7 @@ func init_multiplayer():
 
 	socket = WebSocketPeer.new()
 
-	var wsUrl = "wss://localhost:8080"
+	var wsUrl = "wss://24.141.80.54:8080"
 
 	if OS.has_feature("web"):
 		wsUrl = "ws://localhost:8080"

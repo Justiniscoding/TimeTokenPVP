@@ -78,13 +78,9 @@ func _process(delta: float) -> void:
 				if player_ready[i]:
 					if Global.isMultiplayer:
 						Global.emit("selectCharacter", Global.room_name)
-					selected_node.pause()
-					selected_node.frame = 0
 				else:
 					if Global.isMultiplayer:
 						Global.emit("deselectCharacter", Global.room_name)
-					selected_node.play()
-					player_ready[i] = false
 
 		if player_nums[i] < 3:
 			selected_node.position = lerp(selected_node.position, origins[i] + Vector2(48 * player_nums[i], 0), LERP_SPEED)
@@ -94,6 +90,13 @@ func _process(delta: float) -> void:
 			selected_node.position = lerp(selected_node.position, origins[i] + Vector2(0, 54), LERP_SPEED)
 
 		selected_node.get_node("Checkmark").visible = player_ready[i]
+
+		if player_ready[i]:
+			selected_node.pause()
+			selected_node.frame = 0
+		else:
+			if selected_node.is_playing():
+				selected_node.play()
 
 		# put back for juan animation purpose
 		if player_nums[i] == 4:

@@ -447,7 +447,7 @@ func fight():
 
 				if Global.isMultiplayer:
 					var id = player.name
-					Global.emit("hitPlayer", id, 3, 1500 if $AnimatedSprite2D.flip_h else -1500, -1500, 0)
+					Global.emit("hitPlayer", Global.room_name, 3, 1500 if $AnimatedSprite2D.flip_h else -1500, -1500, 0)
 				else:
 					Global.remove_hp(1 if inNum == 2 else 2, weapons["short" + pnum].damage)
 					player.targetVel.y = -1500

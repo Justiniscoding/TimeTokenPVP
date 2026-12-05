@@ -16,4 +16,5 @@ func init(username: String, joinCallback: Callable, isJoined = false) -> void:
 
 func _ready() -> void:
 	$VBoxContainer/Button.connect("pressed", func():
+		Global.multi_p2 = true
 		callback.call(user))

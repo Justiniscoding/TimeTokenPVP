@@ -5,6 +5,7 @@ extends Node2D
 func _ready() -> void:
 	Global.isMultiplayer = false
 	$AudioStreamPlayer2D.play()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

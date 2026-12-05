@@ -18,6 +18,8 @@ var counting_down = false
 var start_timer = 0
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
 	Global.clear_events()
 
 	if Global.isMultiplayer:

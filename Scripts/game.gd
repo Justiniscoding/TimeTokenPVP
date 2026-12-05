@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 	if timePerToken <= 0:
 		var timeToken = timeTokenScene.instantiate()
 		add_child(timeToken)
-		timeToken.position.x = (randf() * 550) - 275
+		timeToken.position.x = (randf() * 600) - 200
 		timeToken.position.y = 50
 		timePerToken = 10 + randf() * 8
 	startDelay -= delta

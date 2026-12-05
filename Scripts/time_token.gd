@@ -49,7 +49,7 @@ func _process(delta: float) -> void:
 			teleport()
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.name.begins_with("Player"):
+	if body.name.begins_with("Player") and not hasBeenPickedUp:
 		if body.name == "Player":
 			get_parent().get_node("CanvasLayer/Super1").get_time_token()
 		else:

@@ -104,6 +104,13 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/checkbox_checked_color = Color(0.3882353, 0.7372549, 0.32941177, 1)
 text = "	"
 
+[node name="CheckBox cover" type="ColorRect" parent="." unique_id=1444336004]
+offset_left = 203.0
+offset_top = 207.0
+offset_right = 320.0
+offset_bottom = 224.0
+color = Color(0.21568628, 0.5803922, 0.43137255, 1)
+
 [node name="Back" type="Button" parent="." unique_id=1834550009]
 offset_left = 190.0
 offset_top = -1.0

@@ -21,6 +21,8 @@ func _process(delta: float) -> void:
 		get_tree().change_scene_to_file("res://Scenes/PlayerSelect.tscn")
 	elif $Online.button_pressed:
 		get_tree().change_scene_to_file("res://Scenes/MultiplayerMenu.tscn")
+	elif $Tutorial.button_pressed:
+		get_tree().change_scene_to_file("res://tutorial.tscn")
 
 	# if Input.is_action_just_pressed("Set1"):
 	# 	$AudioStreamPlayer2D.stop()

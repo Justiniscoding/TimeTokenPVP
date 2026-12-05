@@ -21,6 +21,9 @@ func _ready() -> void:
 	Global.clear_events()
 
 	if Global.isMultiplayer:
+		$"CheckBox cover".visible = true
+		$CheckBox.disabled = true
+
 		player_nums = [0, 0]
 
 		Global.on("changeCharacter", func(character_number):

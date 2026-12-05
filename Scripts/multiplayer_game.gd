@@ -67,6 +67,8 @@ func _ready() -> void:
 
 	$DummyPlayer.get_node("AnimatedSprite2D").play("idle" + str(Global.player2Number))
 
+	$CanvasLayer/Pause.button_down.connect($CanvasLayer/PopupMenu.toggle)
+
 	if Global.multi_p2:
 		var temp = player.position
 

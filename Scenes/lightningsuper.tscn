@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dy6h7x81ptlbg"]
+
+[ext_resource type="Script" uid="uid://cf2nsdoubjwo4" path="res://Scenes/lightningsuper.gd" id="1_ib0xv"]
+[ext_resource type="Texture2D" uid="uid://c7teetc40u4qj" path="res://Art/Supers.png" id="1_jbl8v"]
+[ext_resource type="AudioStream" uid="uid://e2oxke2bj6y3" path="res://Sound Effects/lightning.mp3" id="2_ib0xv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ib0xv"]
+atlas = ExtResource("1_jbl8v")
+region = Rect2(0, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nffo"]
+atlas = ExtResource("1_jbl8v")
+region = Rect2(96, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxir2"]
+atlas = ExtResource("1_jbl8v")
+region = Rect2(192, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osd0v"]
+atlas = ExtResource("1_jbl8v")
+region = Rect2(288, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1g0vx"]
+atlas = ExtResource("1_jbl8v")
+region = Rect2(384, 96, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xs5hf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ib0xv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nffo")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_uxir2")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_osd0v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1g0vx")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 7.5
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ouyy"]
+size = Vector2(87, 87)
+
+[node name="LightningSuper" type="Area2D" unique_id=1037945944]
+script = ExtResource("1_ib0xv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=991060253]
+sprite_frames = SubResource("SpriteFrames_xs5hf")
+frame = 4
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1169388123]
+position = Vector2(2.5, -1.5)
+shape = SubResource("RectangleShape2D_7ouyy")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=185689614]
+stream = ExtResource("2_ib0xv")
+volume_db = -5.0

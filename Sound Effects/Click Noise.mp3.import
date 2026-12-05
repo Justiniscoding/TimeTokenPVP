@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dcnpgbxh5ilmy"
+path="res://.godot/imported/Click Noise.mp3-213ab84605729d7ce0d15a472a5549c5.mp3str"
+
+[deps]
+
+source_file="res://Sound Effects/Click Noise.mp3"
+dest_files=["res://.godot/imported/Click Noise.mp3-213ab84605729d7ce0d15a472a5549c5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

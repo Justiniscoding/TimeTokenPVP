@@ -5,25 +5,6 @@ var timePerToken = 10
 
 var hide_mouse_timer = 0
 
-func pause_button():
-	if not $CanvasLayer/PopupMenu.visible:
-		Engine.time_scale = 0.0
-
-		%"Music Slider".value = Global.music_volume
-		%"Sound Slider".value = Global.sound_volume
-
-		$CanvasLayer/PopupMenu.show()
-	else:
-		$CanvasLayer/PopupMenu.hide()
-
-func change_sound(value: float, is_sound_effects: bool) -> void:
-	if is_sound_effects:
-		Global.sound_volume = value
-	else:
-		Global.music_volume = value
-
-	Global.update_volumes()
-
 func _ready() -> void:
 	$"CanvasLayer/Health Bar1".init(Global.playerNumber - 1)
 	$"CanvasLayer/Health Bar2".init(Global.player2Number - 1)
@@ -32,15 +13,7 @@ func _ready() -> void:
 
 	Global.connect("hpChange", hpChange)
 
-	$CanvasLayer/Pause.button_down.connect(pause_button)
-	$CanvasLayer/PopupMenu.popup_hide.connect(func(): 
-		Engine.time_scale = 1.0)
-
-	%"Music Slider".value_changed.connect(func(value):
-		change_sound(value, false))
-
-	%"Sound Slider".value_changed.connect(func(value):
-		change_sound(value, true))
+	$CanvasLayer/Pause.button_down.connect($CanvasLayer/PopupMenu.toggle)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:

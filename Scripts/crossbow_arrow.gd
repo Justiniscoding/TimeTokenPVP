@@ -1,7 +1,11 @@
 extends Area2D
 
 const speed = 550
+const gravity_amount = 330
+
 var direction = 1
+var angle = 0
+
 var damage = 0
 
 var player
@@ -16,7 +20,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	startTimer += delta
 
-	position.x += speed * delta * direction
+	position.x += speed * delta * direction * cos(angle)
+	position.y += speed * delta * direction * sin(angle)
 
 	if startTimer > 5:
 		queue_free()
@@ -27,7 +32,7 @@ func _process(delta: float) -> void:
 				var playerNumber = 1 if body.name == "Player" else 2
 
 				if Global.isMultiplayer:
-					Global.emit("hitPlayer", body.name, damage, 1000 * direction, 0, 0)
+					Global.emit("hitPlayer", Global.room_name, damage, 1000 * direction, 0, 0)
 				else:
 					Global.remove_hp(playerNumber, damage)
 					body.targetVel.x = 1000 * direction

@@ -4,14 +4,15 @@ signal hpChange(player, amount)
 
 var p1hp = 100
 var p2hp = 100
-
+var iceSuperDirection
 var winning_player = 0
 var p2IsAI = true
-var playerNumber = 1
-var player2Number = 2
+var playerNumber = 3
+var player2Number = 3
 
 var isMultiplayer = false
 var room_name := ""
+var multi_p2 = false
 var socket: WebSocketPeer
 
 var music_volume = 1.0
@@ -42,6 +43,7 @@ func remove_hp(playerNum: int, amount: int) -> void:
 
 func player_won(player_number: int) -> void:
 	winning_player = player_number
+	clear_events()
 	get_tree().change_scene_to_file("res://Scenes/win_screen.tscn")
 
 func _ready() -> void:
@@ -66,10 +68,7 @@ func init_multiplayer():
 
 	socket = WebSocketPeer.new()
 
-	var wsUrl = "wss://localhost:8080"
-
-	if OS.has_feature("web"):
-		wsUrl = "ws://localhost:8080"
+	var wsUrl = "wss://24.141.80.54:8080"
 
 	var error = socket.connect_to_url(wsUrl, TLSOptions.client_unsafe())
 
@@ -90,10 +89,13 @@ func on(event_name: String, callback: Callable):
 		]
 
 func emit(event_name: String, ...params):
+	if event_name == "hitPlayer":
+		Global.remove_hp(2, int(params[1]))
+
 	var text = event_name
 	for param in params:
 		text += "\n" + str(param)
-	socket.send_text(text)
+		socket.send_text(text)
 	
 func setIsP2AI(isAI: bool):
 	p2IsAI = isAI

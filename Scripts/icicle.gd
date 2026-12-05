@@ -1,7 +1,7 @@
 extends RigidBody2D
 
 var didStun = false
-var shootDirection
+var shootDirection = 1
 var player
 
 func _ready() -> void:
@@ -14,7 +14,10 @@ func _ready() -> void:
 	var dy = 4.0
 
 	linear_velocity = Vector2(shootDirection * (dx / t), dy / t - 0.5 * g * t)
+
 	set_angle()
+	$AnimatedSprite2D.play("initial")
+	await $AnimatedSprite2D.animation_finished
 	$AnimatedSprite2D.play("loop")
 
 func set_angle() -> void:
@@ -41,11 +44,17 @@ func _physics_process(delta: float) -> void:
 			didStun = true
 
 			if Global.isMultiplayer:
-				Global.emit("hitPlayer", body.name, 3, 0, 0, 45)
+				Global.emit("hitPlayer", Global.room_name, 3, 0, 0, 45)
 			else:
 				Global.remove_hp(playerNumber, 3)
 				body.stun.reset(45)
 
 		if not didStun:
 			player.misses += 2
+
+		linear_velocity = Vector2.ZERO
+		gravity_scale = 0
+		set_physics_process(false)
+		$AnimatedSprite2D.play("explode")
+		await $AnimatedSprite2D.animation_finished
 		queue_free()

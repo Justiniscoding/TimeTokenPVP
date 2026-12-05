@@ -22,7 +22,7 @@ func _physics_process(_delta: float) -> void:
 				didStun = true
 
 				if Global.isMultiplayer:
-					Global.emit("hitPlayer", body.name, 5, 0, 0, 45)
+					Global.emit("hitPlayer", Global.room_name, 5, 0, 0, 45)
 				else:
 					Global.remove_hp(playerNumber, 3)
 					body.stun.reset(45)

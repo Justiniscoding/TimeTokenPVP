@@ -1,11 +1,19 @@
 [gd_scene format=3 uid="uid://cyalsijkscv3w"]
 
 [ext_resource type="Script" uid="uid://14fl3dip6ny7" path="res://Scripts/icicle.gd" id="1_jiowd"]
-[ext_resource type="Texture2D" uid="uid://l38d6n1waa54" path="res://Art/Phineas' Range ATT.png" id="2_2x7xp"]
+[ext_resource type="Texture2D" uid="uid://bw0n3rjxrgkav" path="res://Art/Phineas' Range ATT.png" id="2_2x7xp"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e1mr1"]
 radius = 4.8692846
 height = 18.438074
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0d3l5"]
+atlas = ExtResource("2_2x7xp")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxsqb"]
+atlas = ExtResource("2_2x7xp")
+region = Rect2(32, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_80516"]
 atlas = ExtResource("2_2x7xp")
@@ -35,14 +43,25 @@ region = Rect2(96, 32, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_0d3l5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kxsqb")
+}],
+"loop": 0,
+"name": &"explode",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_80516")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jqaj3")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"initial",
-"speed": 5.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -75,8 +94,7 @@ shape = SubResource("CapsuleShape2D_e1mr1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=426060672]
 sprite_frames = SubResource("SpriteFrames_8vehc")
-animation = &"loop"
-frame_progress = 0.98197234
+animation = &"explode"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=56437181]
 collision_mask = 3

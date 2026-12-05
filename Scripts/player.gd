@@ -14,9 +14,10 @@ var jumpsound  = load("res://Sound Effects/lumora_studios-pixel-jump-319167.mp3"
 
 var fireballScene = preload("res://Scenes/fireball.tscn")
 var lightningScene = preload("res://Scenes/lightning.tscn")
+var lightningSuperScene = preload("res://Scenes/lightningsuper.tscn")
 var icicleScene = preload("res://Scenes/icicle.tscn")
 var arrowScene = preload("res://Scenes/crossbow_arrow.tscn")
-
+var iceSuper = preload("res://Scenes/ice_super.tscn")
 var gravity = 800
 var speed = 250.0
 var jump = -400
@@ -53,7 +54,8 @@ var stun = timer.new()
 enum Attacks {
 	NONE,
 	SHORT,
-	RANGED
+	RANGED,
+	SUPER
 }
 
 var facing = -1
@@ -101,7 +103,8 @@ var weapons = {
 	range1 = {
 		charge = 7,
 		attack = 24,
-		cooldown = 10
+		cooldown = 10,
+		damage = 3.0
 	},
 	short3 = {
 		charge = 5,
@@ -145,6 +148,7 @@ func _ready() -> void:
 		ai_disabled = false
 	else:
 		ai_disabled = true 
+
 	if not Global.isMultiplayer:
 		if name == "Player":
 			inputNum = str(1)
@@ -155,8 +159,13 @@ func _ready() -> void:
 			inputNum = str(2)
 			inNum = 2
 			playerNumber = Global.player2Number
-			if playerNumber != 4:
-				addToSpriteName = "2"
+			addToSpriteName = "2"
+	
+	if Global.isMultiplayer:
+		inputNum = str(1)
+		inNum = 1
+		playerNumber = Global.playerNumber
+		facing = 1
 	
 	pnum = str(playerNumber)
 	
@@ -191,6 +200,9 @@ func _ready() -> void:
 			$AnimatedSprite2D.offset.x = 15
 		else:
 			$AnimatedSprite2D.offset.x = 5
+	
+	if pnum == "4" and inputNum == "2":
+		$AnimatedSprite2D.offset.y = -7.5
 	
 	# fixes shader param issue
 	$AnimatedSprite2D.material = $AnimatedSprite2D.material.duplicate()
@@ -243,8 +255,6 @@ func doAI():
 	
 	myPosition = position
 	theirPosition = get_parent().get_node("Player").position
-	
-	
 	
 	var deltaX = theirPosition.x - myPosition.x
 	var deltaY = theirPosition.y - myPosition.y
@@ -384,6 +394,9 @@ func doAI():
 				
 	
 func fight():
+	# print("offset pos")
+	# print($AnimatedSprite2D.offset)
+	# print($AnimatedSprite2D.position)
 	if currentAttack == Attacks.NONE and weaponState == WeaponState.READY:
 		if ai_disabled and Input.is_action_just_pressed("short" + inputNum) or ai_inputs.short > 0.5:
 			$AnimatedSprite2D.play("short" + pnum + addToSpriteName)
@@ -397,6 +410,20 @@ func fight():
 			startup.reset(weapons["range" + pnum].charge)
 			forcedDirection = 1 if $AnimatedSprite2D.flip_h else -1
 			currentAttack = Attacks.RANGED
+			weaponState = WeaponState.CHARGING
+
+		if Input.is_action_just_pressed("super" + inputNum) and not Global.isMultiplayer and get_parent().get_node("CanvasLayer/Super" + inputNum).can_super():
+			get_parent().get_node("CanvasLayer/Super" + inputNum).did_super()
+			
+			if playerNumber == 3:
+				$AnimatedSprite2D.play("short" + pnum + addToSpriteName)
+			else:
+				$AnimatedSprite2D.play("range" + pnum + addToSpriteName)
+			
+			startup.reset(weapons["range" + pnum].charge)
+
+			forcedDirection = 1 if $AnimatedSprite2D.flip_h else -1
+			currentAttack = Attacks.SUPER
 			weaponState = WeaponState.CHARGING
 	
 	if weaponState == WeaponState.CHARGING and startup.can():
@@ -427,13 +454,13 @@ func fight():
 
 				if Global.isMultiplayer:
 					var id = player.name
-					Global.emit("hitPlayer", id, 3, 1500 if $AnimatedSprite2D.flip_h else -1500, -1500, 0)
+					Global.emit("hitPlayer", Global.room_name, 3, 1500 if $AnimatedSprite2D.flip_h else -1500, -1500, 0)
 				else:
 					Global.remove_hp(1 if inNum == 2 else 2, weapons["short" + pnum].damage)
 					player.targetVel.y = -1500
 					player.targetVel.x = 1500 if $AnimatedSprite2D.flip_h else -1500
 					player.last_melee_hit_frame = Engine.get_physics_frames()
-		else:
+		elif currentAttack == Attacks.RANGED:
 			if not didAttack:
 				didAttack = true
 				if playerNumber == 1:
@@ -442,6 +469,7 @@ func fight():
 					get_parent().add_child(fireball)
 
 					fireball.position = position + Vector2(facing * 20, -10)
+					fireball.damage = weapons["range" + pnum].damage
 
 					fireball.direction = facing
 				elif playerNumber == 2:
@@ -475,7 +503,56 @@ func fight():
 
 					if facing == 1:
 						arrow.position.x += 17
+		elif currentAttack == Attacks.SUPER:
+			if not didAttack:
+				didAttack = true
+				
+				if playerNumber == 1:
+					for i in range(7):
+						if is_on_floor() and i > 3:
+							continue
 
+						var fireball = fireballScene.instantiate()
+						fireball.player = self
+						get_parent().add_child(fireball)
+
+						fireball.position = position + Vector2(facing * 20, -10)
+						fireball.damage = 10
+
+						fireball.direction = facing
+						fireball.angle = (i - 3) * PI / 12.0
+				elif playerNumber == 4:
+					for i in range(5):
+						var arrow = arrowScene.instantiate()
+						arrow.direction = facing
+						arrow.damage = 12
+
+						arrow.angle = (i - 2) * PI / 20
+
+						get_parent().add_child(arrow)
+						
+						arrow.player = self
+
+						arrow.position = position + Vector2(facing * 25, -4.5)
+
+						if facing == 1:
+							arrow.position.x += 17
+				elif playerNumber == 2:
+					var lightningSuper = lightningSuperScene.instantiate()
+					lightningSuper.player = self
+					get_parent().add_child(lightningSuper)
+
+					lightningSuper.position = position + Vector2(facing * 150, -30)
+				
+				elif playerNumber == 3:
+					var iceSuperObject = iceSuper.instantiate()
+					iceSuperObject.player = self
+					Global.iceSuperDirection = -facing
+					get_parent().add_child(iceSuperObject)
+					
+					stun.reset(65)
+					
+					iceSuperObject.position = position + Vector2(facing * 80, -30)
 	
 	if weaponState == WeaponState.ATTACKING and active.can():
 		if not didAttack:

@@ -69,4 +69,4 @@ frame = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1131578380]
 libraries/ = SubResource("AnimationLibrary_uld23")
-speed_scale = 1.5
+speed_scale = 2.0

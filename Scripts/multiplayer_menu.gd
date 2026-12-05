@@ -9,11 +9,13 @@ func createRoom() -> void:
 
 	var multiplayerRoom = multiplayerRoomScene.instantiate()
 	multiplayerRoom.init(roomName, joinRoom, true)
-	$GUI/OpenRooms.add_child(multiplayerRoom)
+	$GUI/OpenRooms/VBoxContainer.add_child(multiplayerRoom)
 
 	$GUI/VBoxContainer2/CreatRoom.disabled = true
+	$GUI/VBoxContainer2/LineEdit.editable = false
 	
 func joinRoom(roomName: String) -> void:
+	Global.multi_p2 = true
 	Global.emit("joinRoom", roomName)
 
 func uuid() -> String:
@@ -34,7 +36,7 @@ func _ready() -> void:
 	Global.on("createRoom", func(roomName):
 		var multiplayerRoom = multiplayerRoomScene.instantiate()
 		multiplayerRoom.init(roomName, joinRoom)
-		$GUI/OpenRooms.add_child(multiplayerRoom)
+		$GUI/OpenRooms/VBoxContainer.add_child(multiplayerRoom)
 
 	)
 

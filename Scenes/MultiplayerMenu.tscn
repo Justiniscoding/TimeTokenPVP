@@ -20,12 +20,15 @@ offset_left = -44.5
 offset_right = 44.5
 offset_bottom = 23.0
 grow_horizontal = 2
+rotation = -0.004622495
+theme_override_font_sizes/font_size = 23
 text = "Multiplayer"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="GUI" unique_id=2106351828]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 45.0
+offset_right = 98.0
+offset_bottom = 129.0
 
 [node name="Label" type="Label" parent="GUI/VBoxContainer2" unique_id=1592779834]
 layout_mode = 2
@@ -40,16 +43,25 @@ placeholder_text = "..."
 layout_mode = 2
 text = "Create duel"
 
-[node name="OpenRooms" type="VBoxContainer" parent="GUI" unique_id=437505555]
+[node name="OpenRooms" type="ScrollContainer" parent="GUI" unique_id=1012519155]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -99.0
-offset_bottom = 40.0
-grow_horizontal = 0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.5
+offset_top = -78.0
+offset_right = 49.5
+offset_bottom = 93.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Label" type="Label" parent="GUI/OpenRooms" unique_id=1764372138]
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/OpenRooms" unique_id=299953044]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="GUI/OpenRooms/VBoxContainer" unique_id=1764372138]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Open Duels"

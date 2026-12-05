@@ -145,6 +145,8 @@ const wss = new WebSocketServer({
     server
 });
 
+const roomsSelected = {};
+
 wss.on("connection", ws => {
 	ws.id = randomUUID();
 	clients.set(ws.id, ws);
@@ -183,24 +185,46 @@ wss.on("connection", ws => {
 		}else if(type == "joinRoom"){
 			leaveRoom(ws, "findRooms")
 			joinRoom(ws, args[0]);
+			roomsSelected[args[0]] = [];
 			shout(args[0], "selectCharacters", args[0]);
 		}else if(type == "changeCharacter"){
 			publish(ws, args[0], "changeCharacter", args[1]);
-		}
+		}else if(type == "selectCharacter"){
+			roomsSelected[args[0]].push(true);
+			publish(ws, args[0], "selectCharacter");
 
+			if(roomsSelected[args[0]].length == 2){
+				shout(args[0], "countdown");
+			}
+		}else if(type == "deselectCharacter"){
+			if(roomsSelected[args[0]].length != 0){
+				roomsSelected[args[0]].splice(0, 1);
+			}
+
+			if(roomsSelected[args[0]].length == 1){
+				shout(args[0], "countdownReset");
+			}
+
+			publish(ws, args[0], "deselectCharacter");
+		}
 
 		// ------ GAME LOGIC -------
 		if (type == "playerMove") {
-			publish(ws, "game", "playerMove", ws.id, ...args);
+			publish(ws, args[0], "playerMove", ...args.slice(1));
 		} else if (type == "hitPlayer") {
-			const hitClient = clients.get(args[0]);
+			// const hitClient = clients.get(args[0]);
 
-			if (hitClient) {
-                console.log("The hit client is of id " + hitClient);
-                console.log("Sending hit message with");
-                console.log(args);
-				emit(hitClient, "hit", ...args.slice(1));
-			}
+			publish(ws, args[0], "hit", ...args.slice(1));
+
+			// if (hitClient) {
+			//              console.log("The hit client is of id " + hitClient);
+			//              console.log("Sending hit message with");
+			//              console.log(args);
+			// 	emit(hitClient, "hit", ...args.slice(1));
+			// }
+		}else if(type == "lose"){
+			publish(ws, args[0], "win");
+			rooms.delete(args[0]);
 		}
 	});
 

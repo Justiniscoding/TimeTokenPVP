@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://243hq84e5bqr"
+path="res://.godot/imported/Spear Attack.mp3-e6cc77c5858343867df67878f65620ea.mp3str"
+
+[deps]
+
+source_file="res://Sound Effects/Spear Attack.mp3"
+dest_files=["res://.godot/imported/Spear Attack.mp3-e6cc77c5858343867df67878f65620ea.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

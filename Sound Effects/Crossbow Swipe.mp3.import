@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bskynjopq40mj"
+path="res://.godot/imported/Crossbow Swipe.mp3-cf8e15686c8b1b9c35f0f5b6532fce05.mp3str"
+
+[deps]
+
+source_file="res://Sound Effects/Crossbow Swipe.mp3"
+dest_files=["res://.godot/imported/Crossbow Swipe.mp3-cf8e15686c8b1b9c35f0f5b6532fce05.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -25,7 +25,7 @@ func _physics_process(_delta: float) -> void:
 					Global.emit("hitPlayer", body.name, 5, 0, 0, 45)
 				else:
 					Global.remove_hp(playerNumber, 10)
-					body.stun.reset(45)
+					body.stun.reset(90)
 
 	if not $AnimatedSprite2D.is_playing():
 		if not didStun:

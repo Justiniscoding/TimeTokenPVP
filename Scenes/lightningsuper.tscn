@@ -33,10 +33,10 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6nffo")
 }, {
-"duration": 1.5,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_uxir2")
 }, {
-"duration": 1.5,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_osd0v")
 }, {
 "duration": 1.0,
@@ -55,8 +55,8 @@ script = ExtResource("1_ib0xv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=991060253]
 sprite_frames = SubResource("SpriteFrames_xs5hf")
-frame = 2
-frame_progress = 0.75277805
+frame = 4
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1169388123]
 position = Vector2(2.5, -1.5)

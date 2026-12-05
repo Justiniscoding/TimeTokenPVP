@@ -14,7 +14,7 @@ var jumpsound  = load("res://Sound Effects/lumora_studios-pixel-jump-319167.mp3"
 
 var fireballScene = preload("res://Scenes/fireball.tscn")
 var lightningScene = preload("res://Scenes/lightning.tscn")
-var lightningSuperScene = preload("res://Scenes/lightningsuper.gd")
+var lightningSuperScene = preload("res://Scenes/lightningsuper.tscn")
 var icicleScene = preload("res://Scenes/icicle.tscn")
 var arrowScene = preload("res://Scenes/crossbow_arrow.tscn")
 

@@ -109,11 +109,13 @@ func _process(delta: float) -> void:
 		get_node("Player" + str(i + 1) + " TT").frame = clock_frames[i]
 
 	if player_ready[0] and player_ready[1]:
+		if start_timer == 0:
+			$AudioStreamPlayer2D.stop()
+			$AudioStreamPlayer2D2.play()
 		start_timer += delta
+		$Fade.color.a = start_timer / 6.0
 
-		$Fade.color.a = start_timer / 3.0
-
-		if start_timer > 3.0:
+		if start_timer > 6:
 			Global.playerNumber = player_nums[0] + 1
 			Global.player2Number = player_nums[1] + 1
 			get_tree().change_scene_to_file("res://Scenes/game.tscn")

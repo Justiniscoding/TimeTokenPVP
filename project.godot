@@ -10,14 +10,14 @@ config_version=5
 
 [application]
 
-config/name="Haven Hamilton"
+config/name="Time Token PVP"
 run/main_scene="uid://dhafs15qqx18u"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [audio]
 
-buses/default_bus_layout="uid://desci5o8da3ur"
+buses/default_bus_layout="uid://bgtri1vrmcvuq"
 
 [autoload]
 

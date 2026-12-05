@@ -23,5 +23,6 @@ func _ready() -> void:
 			get_tree().change_scene_to_file("res://Scenes/menu.tscn")
 		else:
 			get_tree().change_scene_to_file("res://Scenes/PlayerSelect.tscn")
+		Global.isMultiplayer = false
 		Global.p1hp = 100
 		Global.p2hp = 100)

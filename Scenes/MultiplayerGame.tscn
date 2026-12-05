@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://37wnrt51c8e2" path="res://Scripts/multiplayer_game.gd" id="1_iqufw"]
 [ext_resource type="Texture2D" uid="uid://drtel6jj76d3m" path="res://Art/TIME DEMON.png" id="2_epc8o"]
+[ext_resource type="Texture2D" uid="uid://cdjdtegkgo7nd" path="res://Art/Pause button.png" id="3_gmebj"]
 [ext_resource type="PackedScene" uid="uid://305kt2e34ka6" path="res://Scenes/pause_menu.tscn" id="3_jqrm4"]
 [ext_resource type="PackedScene" uid="uid://cin1qi3ukycor" path="res://Scenes/health_bar.tscn" id="4_qvs6y"]
 [ext_resource type="PackedScene" uid="uid://6b46cgob32hp" path="res://Scenes/player.tscn" id="6_wwjaa"]
@@ -38,15 +39,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jsote"]
-bg_color = Color(0.8784684, 0.4759354, 0.26503515, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 16
-
-[sub_resource type="Shortcut" id="Shortcut_l037w"]
+[sub_resource type="Shortcut" id="Shortcut_epc8o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wgxj0"]
 size = Vector2(2270, 446)
@@ -63,19 +56,19 @@ autoplay = "default"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1012397830]
 
+[node name="Pause" type="TextureButton" parent="CanvasLayer" unique_id=1193560268]
+offset_left = 160.0
+offset_top = 2.0
+offset_right = 176.0
+offset_bottom = 18.0
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+shortcut = SubResource("Shortcut_epc8o")
+texture_normal = ExtResource("3_gmebj")
+metadata/_edit_use_anchors_ = true
+
 [node name="PopupMenu" parent="CanvasLayer" unique_id=1284730177 instance=ExtResource("3_jqrm4")]
 visible = false
-
-[node name="Pause" type="Button" parent="CanvasLayer" unique_id=1139668308]
-offset_left = 171.0
-offset_top = 2.0
-offset_right = 186.0
-offset_bottom = 17.0
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_jsote")
-shortcut = SubResource("Shortcut_l037w")
-text = "⏸"
 
 [node name="Health Bar1" parent="CanvasLayer" unique_id=949530003 instance=ExtResource("4_qvs6y")]
 offset_top = 1.0
@@ -92,6 +85,12 @@ offset_right = -3.0
 offset_bottom = 33.0
 grow_horizontal = 0
 
+[node name="Pause Display" type="ColorRect" parent="CanvasLayer" unique_id=744544269]
+visible = false
+offset_right = 336.0
+offset_bottom = 234.0
+color = Color(0, 0, 0, 0.6627451)
+
 [node name="Player" parent="." unique_id=297062209 instance=ExtResource("6_wwjaa")]
 modulate = Color(0.9490196, 0.9490196, 0.9490196, 1)
 position = Vector2(-118, -15)
@@ -99,11 +98,10 @@ position = Vector2(-118, -15)
 [node name="Map 1" parent="." unique_id=850850135 instance=ExtResource("7_tcyj5")]
 position = Vector2(71, 5)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1936942092 node_paths=PackedStringArray("player1", "player2")]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1936942092 node_paths=PackedStringArray("player1")]
 position = Vector2(56, -7)
 script = ExtResource("8_cq27q")
 player1 = NodePath("../Player")
-player2 = NodePath("")
 
 [node name="MainThemeLoopPlayer" type="AudioStreamPlayer2D" parent="." unique_id=571823385]
 position = Vector2(-1, 0)

@@ -103,20 +103,24 @@ visible = false
 [node name="Time Demon" type="AnimatedSprite2D" parent="." unique_id=949820943]
 modulate = Color(1, 1, 1, 0)
 texture_filter = 2
-position = Vector2(10, 30)
+position = Vector2(106, 30)
 sprite_frames = SubResource("SpriteFrames_xs5hf")
 autoplay = "default"
 frame_progress = 0.14964102
 
 [node name="Player" parent="." unique_id=297062209 instance=ExtResource("1_ebmjs")]
 modulate = Color(0.9490196, 0.9490196, 0.9490196, 1)
-position = Vector2(-206, -15)
+position = Vector2(-110, -15)
 
 [node name="Player2" parent="." unique_id=1520999625 instance=ExtResource("1_ebmjs")]
-position = Vector2(221, -16)
+position = Vector2(317, -16)
 
 [node name="Map 1" parent="." unique_id=850850135 instance=ExtResource("8_o5yvi")]
-position = Vector2(-17, 5)
+position = Vector2(79, 5)
+
+[node name="TimeToken" parent="." unique_id=15822373 instance=ExtResource("3_wrm1d")]
+position = Vector2(98, 50)
+original = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1575957073 node_paths=PackedStringArray("player1", "player2")]
 position = Vector2(56, -7)
@@ -135,10 +139,6 @@ offset_top = -3.0
 offset_right = 132.0
 offset_bottom = 37.0
 metadata/_edit_use_anchors_ = true
-
-[node name="TimeToken" parent="." unique_id=15822373 instance=ExtResource("3_wrm1d")]
-position = Vector2(2, 50)
-original = true
 
 [node name="DeadZone" type="Area2D" parent="." unique_id=80208321]
 

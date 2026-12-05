@@ -15,7 +15,6 @@ func createRoom() -> void:
 	$GUI/VBoxContainer2/LineEdit.editable = false
 	
 func joinRoom(roomName: String) -> void:
-	Global.multi_p2 = true
 	Global.emit("joinRoom", roomName)
 
 func uuid() -> String:

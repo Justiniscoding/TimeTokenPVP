@@ -3,7 +3,9 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.isMultiplayer = false
 	$AudioStreamPlayer2D.play()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -21,6 +23,8 @@ func _process(delta: float) -> void:
 		get_tree().change_scene_to_file("res://Scenes/PlayerSelect.tscn")
 	elif $Online.button_pressed:
 		get_tree().change_scene_to_file("res://Scenes/MultiplayerMenu.tscn")
+	elif $Tutorial.button_pressed:
+		get_tree().change_scene_to_file("res://tutorial.tscn")
 
 	# if Input.is_action_just_pressed("Set1"):
 	# 	$AudioStreamPlayer2D.stop()

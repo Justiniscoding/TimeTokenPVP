@@ -18,9 +18,14 @@ var counting_down = false
 var start_timer = 0
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
 	Global.clear_events()
 
 	if Global.isMultiplayer:
+		$"CheckBox cover".visible = true
+		$CheckBox.disabled = true
+
 		player_nums = [0, 0]
 
 		Global.on("changeCharacter", func(character_number):

@@ -33,7 +33,10 @@ func _ready() -> void:
 		change_sound(value, true))
 
 	$Back.pressed.connect(func():
-		get_tree().change_scene_to_file("res://Scenes/menu.tscn"))
+		Global.p1hp = 100
+		Global.p2hp = 100
+		Engine.time_scale = 1.0
+		get_tree().change_scene_to_file.call_deferred("res://Scenes/menu.tscn"))
 
 	$Resume.pressed.connect(func():
 		hide())

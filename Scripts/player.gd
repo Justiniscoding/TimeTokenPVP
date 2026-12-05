@@ -337,7 +337,7 @@ func doAI():
 			elif deltaX < -10:
 				ai_inputs.left = 1
 		
-			if abs(deltaX) < 40 and weaponState == 0:
+			if (abs(deltaX) < 40 and weaponState == 0) or (playerNumber == 3 and abs(deltaX) < 60 and weaponState == 0):
 				if deltaX > 0:
 					ai_inputs.right = 0.1
 				else:

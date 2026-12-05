@@ -7,8 +7,10 @@ func toggle():
 		%"Music Slider".value = Global.music_volume
 		%"Sound Slider".value = Global.sound_volume
 
+		get_parent().get_node("Pause Display").visible = true
 		show()
 	else:
+		get_parent().get_node("Pause Display").visible = false
 		hide()
 
 func change_sound(value: float, is_sound_effects: bool) -> void:
@@ -21,6 +23,7 @@ func change_sound(value: float, is_sound_effects: bool) -> void:
 
 func _ready() -> void:
 	popup_hide.connect(func(): 
+		get_parent().get_node("Pause Display").visible = false
 		Engine.time_scale = 1.0)
 
 	%"Music Slider".value_changed.connect(func(value):
@@ -28,3 +31,9 @@ func _ready() -> void:
 
 	%"Sound Slider".value_changed.connect(func(value):
 		change_sound(value, true))
+
+	$Back.pressed.connect(func():
+		get_tree().change_scene_to_file("res://Scenes/menu.tscn"))
+
+	$Resume.pressed.connect(func():
+		hide())

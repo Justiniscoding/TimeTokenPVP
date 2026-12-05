@@ -228,6 +228,7 @@ func doAI():
 	var isNotOnPLatform = false
 	var isUnderPLatform = false
 	var attackMode = 0 #0=push, 1=range
+	var waitAndStrike = false
 	ai_inputs.up = 0
 	ai_inputs.right = 0
 	ai_inputs.left = 0
@@ -237,7 +238,6 @@ func doAI():
 	
 	myPosition = position
 	theirPosition = get_parent().get_node("Player").position
-	
 	
 	
 	
@@ -263,7 +263,17 @@ func doAI():
 	
 	if playerNumber == 1 and abs(deltaX) > 100:
 		attackMode = 1
-			
+	var them = get_parent().get_node("Player")
+	var my_vx = velocity.x
+	var their_vx = them.velocity.x
+
+	var chasing = abs(my_vx) > 20 and sign(deltaX) == sign(my_vx)         
+	var same_direction = sign(their_vx) == sign(my_vx)
+	var same_speed = abs(abs(their_vx) - abs(my_vx)) < 15
+	var will_run_into_it = abs(deltaX) < 150 and abs(deltaY) < 20           
+
+	if playerNumber == 2 and weaponState == 0 and chasing and same_direction and same_speed and will_run_into_it:
+		waitAndStrike = true
 	
 	if isNotOnPLatform:
 		ai_inputs.up = 1
@@ -278,26 +288,30 @@ func doAI():
 			
 			var XVelo = 0
 			if projectilesIncoming is RigidBody2D:
-				projectilesIncoming.linear_velocity.x	
+				XVelo = projectilesIncoming.linear_velocity.x	
 			elif "speed" in projectilesIncoming:
 				XVelo = projectilesIncoming.direction + projectilesIncoming.speed
 				
-			var dx = position.x - projectilesIncoming.position.x   # + means I'm to its right
+			var dx = position.x - projectilesIncoming.position.x
 			var dy = position.y - projectilesIncoming.position.y
 			
-			var coming_at_me = XVelo != 0 and sign(XVelo) == sign(XVelo)
+			var coming_at_me = XVelo != 0 and sign(XVelo) == sign(dx)
 			var level_with_me = abs(dy) < 30
 			if coming_at_me and level_with_me:
 				var frames_away = abs(dx) / abs(XVelo) * 60   
 				if frames_away < 20:
 					ai_inputs.up = 1  
 			
-		if isUnderPLatform:
-			if position.x > 0:
-				ai_inputs.left = 1
-			else :	
-				ai_inputs.right = 1
-		if attackMode == 0:
+		#if isUnderPLatform:
+			#if position.x > 0:
+				#ai_inputs.left = 1
+			#else :	
+				#ai_inputs.right = 1
+		if waitAndStrike:
+			ai_inputs.left = 0
+			ai_inputs.right = 0
+			ai_inputs.range = 1.0
+		elif attackMode == 0:
 			if deltaY < -10 and !isUnderPLatform:
 				ai_inputs.up = 1
 	
@@ -312,8 +326,6 @@ func doAI():
 				ai_inputs.range = 1.0
 			elif playerNumber == 3 and abs(deltaX) > 100 and abs(deltaX) < 170 and !isUnderPLatform:
 				ai_inputs.range = 1.0
-
-				
 		else:
 			if playerNumber == 1:
 				if deltaY < -10 and !isUnderPLatform:
@@ -336,7 +348,6 @@ func doAI():
 				if deltaX < 75 and deltaX > 0 and deltaToLeftMap > 10:
 					ai_inputs.left = 1
 				elif deltaX > -75 and deltaX < 0 and deltaToRightMap > 10:
-					print(deltaToRightMap)
 					ai_inputs.right = 1
 				
 				

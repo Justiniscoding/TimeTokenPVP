@@ -7,9 +7,9 @@ func _ready() -> void:
 	player_number = Global.winning_player
 	character_number = Global.playerNumber
 
-	if player_number == 2:
-		$ColorRect.color = Color8(0x40, 0x40, 0x7D)
-		character_number = Global.player2Number
+	#if player_number == 2:
+		#$ColorRect.color = Color8(0x40, 0x40, 0x7D)
+		#character_number = Global.player2Number
 
 	$Background.play(str(player_number))
 

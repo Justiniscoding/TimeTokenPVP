@@ -105,6 +105,7 @@ theme_override_colors/checkbox_checked_color = Color(0.3882353, 0.7372549, 0.329
 text = "	"
 
 [node name="CheckBox cover" type="ColorRect" parent="." unique_id=1444336004]
+visible = false
 offset_left = 203.0
 offset_top = 207.0
 offset_right = 320.0

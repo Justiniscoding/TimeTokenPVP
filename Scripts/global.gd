@@ -42,7 +42,6 @@ func remove_hp(playerNum: int, amount: int) -> void:
 	emit_signal("hpChange", playerNum, amount)
 
 func player_won(player_number: int) -> void:
-	Global.isMultiplayer = false
 	winning_player = player_number
 	clear_events()
 	get_tree().change_scene_to_file("res://Scenes/win_screen.tscn")

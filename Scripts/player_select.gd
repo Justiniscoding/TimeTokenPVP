@@ -76,11 +76,13 @@ func _process(delta: float) -> void:
 				player_ready[i] = !player_ready[i]
 
 				if player_ready[i]:
-					Global.emit("selectCharacter", Global.room_name)
+					if Global.isMultiplayer:
+						Global.emit("selectCharacter", Global.room_name)
 					selected_node.pause()
 					selected_node.frame = 0
 				else:
-					Global.emit("deselectCharacter", Global.room_name)
+					if Global.isMultiplayer:
+						Global.emit("deselectCharacter", Global.room_name)
 					selected_node.play()
 					player_ready[i] = false
 

@@ -4,6 +4,10 @@ var playerNumber: int = 1
 var myPosition
 var theirPosition
 
+var last_melee_hit_frame = -1000
+var recent_hits = []
+var backing_off = false
+
 var hammersmash = load("res://Sound Effects/hammersmash.mp3")
 var swordswipe  = load("res://Sound Effects/swordswipe.mp3")
 var jumpsound  = load("res://Sound Effects/lumora_studios-pixel-jump-319167.mp3")
@@ -229,6 +233,7 @@ func doAI():
 	var isUnderPLatform = false
 	var attackMode = 0 #0=push, 1=range
 	var waitAndStrike = false
+	var continueRange
 	ai_inputs.up = 0
 	ai_inputs.right = 0
 	ai_inputs.left = 0
@@ -261,6 +266,18 @@ func doAI():
 	if abs(deltaX) > 50 and playerNumber == 4:
 		attackMode = 1
 	
+	var now = Engine.get_physics_frames()
+	if now - last_melee_hit_frame <= 1:
+		if recent_hits.is_empty() or recent_hits.back() != last_melee_hit_frame:
+			recent_hits.append(last_melee_hit_frame)
+	recent_hits = recent_hits.filter(func(f): return now - f < 120)
+
+	if recent_hits.size() >= 2 and playerNumber == 2:
+		backing_off = true
+
+	if backing_off:
+		attackMode = 1
+		
 	if playerNumber == 1 and abs(deltaX) > 100:
 		attackMode = 1
 	var them = get_parent().get_node("Player")
@@ -321,6 +338,10 @@ func doAI():
 				ai_inputs.left = 1
 		
 			if abs(deltaX) < 40 and weaponState == 0:
+				if deltaX > 0:
+					ai_inputs.right = 0.1
+				elif deltaX < 0:
+					ai_inputs.left = 0.1
 				ai_inputs.short = 1.0
 			elif playerNumber == 2 and abs(deltaX) > 130 and abs(deltaX) < 170:
 				ai_inputs.range = 1.0
@@ -349,6 +370,16 @@ func doAI():
 					ai_inputs.left = 1
 				elif deltaX > -75 and deltaX < 0 and deltaToRightMap > 10:
 					ai_inputs.right = 1
+			if playerNumber == 2:
+				var room_behind = deltaToLeftMap if deltaX > 0 else deltaToRightMap
+				if abs(deltaX) < 200 and room_behind > 30:
+					if deltaX > 0:
+						ai_inputs.left = 1
+					else:
+						ai_inputs.right = 1
+				else:
+					backing_off = false
+					recent_hits.clear()
 				
 				
 	
@@ -401,6 +432,7 @@ func fight():
 					Global.remove_hp(1 if inNum == 2 else 2, weapons["short" + pnum].damage)
 					player.targetVel.y = -1500
 					player.targetVel.x = 1500 if $AnimatedSprite2D.flip_h else -1500
+					player.last_melee_hit_frame = Engine.get_physics_frames()
 		else:
 			if not didAttack:
 				didAttack = true

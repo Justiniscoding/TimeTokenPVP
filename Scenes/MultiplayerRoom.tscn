@@ -3,12 +3,13 @@
 [ext_resource type="Script" uid="uid://ck3bcmc71wq47" path="res://Scripts/multiplayer_room.gd" id="1_b7c7a"]
 
 [node name="Multiplayer Room" type="Control" unique_id=1256445016]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -318.0
-offset_bottom = -213.0
+offset_right = -259.0
+offset_bottom = -183.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_b7c7a")

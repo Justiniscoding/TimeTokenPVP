@@ -55,6 +55,7 @@ size = Vector2(2270, 446)
 
 [node name="Game" type="Node2D" unique_id=722572871]
 texture_filter = 1
+position = Vector2(-96, 0)
 script = ExtResource("1_v158k")
 
 [node name="Time Demon" type="AnimatedSprite2D" parent="." unique_id=949820943]
@@ -71,38 +72,46 @@ frame_progress = 0.14964102
 visible = false
 
 [node name="Pause" type="Button" parent="CanvasLayer" unique_id=353472823]
-offset_left = 171.0
+offset_left = 75.0
 offset_top = 2.0
-offset_right = 186.0
+offset_right = 90.0
 offset_bottom = 17.0
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_h4fw4")
 shortcut = SubResource("Shortcut_o5yvi")
 text = "⏸"
+metadata/_edit_use_anchors_ = true
 
 [node name="Health Bar1" parent="CanvasLayer" unique_id=1008922715 instance=ExtResource("3_v158k")]
+offset_left = -96.0
 offset_top = 23.0
-offset_right = 64.0
+offset_right = -32.0
 offset_bottom = 55.0
+metadata/_edit_use_anchors_ = true
 
 [node name="Super1" parent="CanvasLayer" unique_id=1273008541 instance=ExtResource("4_h4fw4")]
+offset_left = -96.0
+offset_right = -96.0
+metadata/_edit_use_anchors_ = true
 
 [node name="Health Bar2" parent="CanvasLayer" unique_id=520670891 instance=ExtResource("3_v158k")]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -67.0
+offset_left = -163.0
 offset_top = 23.0
-offset_right = -3.0
+offset_right = -99.0
 offset_bottom = 55.0
 grow_horizontal = 0
+metadata/_edit_use_anchors_ = true
 
 [node name="Super2" parent="CanvasLayer" unique_id=794497865 instance=ExtResource("4_h4fw4")]
-offset_left = 208.0
+offset_left = 112.0
 offset_top = -1.0
-offset_right = 208.0
+offset_right = 112.0
 offset_bottom = -1.0
+metadata/_edit_use_anchors_ = true
 
 [node name="Player" parent="." unique_id=297062209 instance=ExtResource("1_ebmjs")]
 modulate = Color(0.9490196, 0.9490196, 0.9490196, 1)
@@ -130,6 +139,7 @@ offset_left = 4.0
 offset_top = -3.0
 offset_right = 132.0
 offset_bottom = 37.0
+metadata/_edit_use_anchors_ = true
 
 [node name="TimeToken" parent="." unique_id=15822373 instance=ExtResource("3_wrm1d")]
 position = Vector2(98, 50)

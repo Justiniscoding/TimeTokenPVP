@@ -40,6 +40,8 @@ data = PackedByteArray("cW9hZgAD/3wCAKxEFAAQKAAAAAAAAAAAAAAAAOAAQAAAAAAAAAAAAAAA
 format = 3
 stereo = true
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4ph20"]
+
 [node name="Node2D" type="Node2D" unique_id=1929126962]
 script = ExtResource("1_5hknh")
 
@@ -92,21 +94,22 @@ stream = SubResource("AudioStreamWAV_5hknh")
 position = Vector2(-1, 1)
 stream = SubResource("AudioStreamWAV_4ph20")
 
-[node name="Back" type="Button" parent="." unique_id=1665594926]
-offset_left = 5.0
-offset_top = 4.0
-offset_right = 36.0
-offset_bottom = 24.0
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 8
-text = "Back"
-
 [node name="CheckBox" type="CheckBox" parent="." unique_id=1571692430]
-offset_left = 205.0
-offset_top = 198.0
-offset_right = 282.0
-offset_bottom = 229.0
+offset_left = 203.0
+offset_top = 200.5
+offset_right = 280.0
+offset_bottom = 231.5
 theme_override_colors/font_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 theme_override_colors/checkbox_checked_color = Color(0.3882353, 0.7372549, 0.32941177, 1)
+text = "	"
+
+[node name="Back" type="Button" parent="." unique_id=1834550009]
+offset_left = 190.0
+offset_top = -1.0
+offset_right = 319.0
+offset_bottom = 19.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4ph20")
 text = "	"

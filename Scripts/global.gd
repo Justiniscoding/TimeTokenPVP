@@ -7,8 +7,8 @@ var p2hp = 100
 var iceSuperDirection
 var winning_player = 0
 var p2IsAI = true
-var playerNumber = 3
-var player2Number = 3
+var playerNumber = 1
+var player2Number = 2
 
 var isMultiplayer = false
 var room_name := ""

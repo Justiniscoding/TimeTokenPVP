@@ -37,6 +37,9 @@ func _ready() -> void:
 	$AudioStreamPlayer2D.play()
 
 func _process(delta: float) -> void:
+	if $Back.button_pressed:
+		get_tree().change_scene_to_file("res://Scenes/menu.tscn")
+
 	for i in range(0, 2):
 		if frame_timers[i] > 0:
 			frame_timers[i] -= delta

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cin1qi3ukycor" path="res://Scenes/health_bar.tscn" id="3_v158k"]
 [ext_resource type="PackedScene" uid="uid://b88qmaxe3ua7i" path="res://Scenes/TimeToken.tscn" id="3_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://dk863bdengewu" path="res://Scenes/super_meter.tscn" id="4_h4fw4"]
+[ext_resource type="Texture2D" uid="uid://cdjdtegkgo7nd" path="res://Art/Pause button.png" id="4_o5yvi"]
 [ext_resource type="AudioStream" uid="uid://dl3sxhtnvy34y" path="res://Music/MainThemeLoop.wav" id="5_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://csqbyyg467xfp" path="res://Scenes/map_1.tscn" id="8_o5yvi"]
 [ext_resource type="Texture2D" uid="uid://drtel6jj76d3m" path="res://Art/TIME DEMON.png" id="11_o5yvi"]
@@ -40,14 +41,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h4fw4"]
-bg_color = Color(0.8784684, 0.4759354, 0.26503515, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 16
-
 [sub_resource type="Shortcut" id="Shortcut_o5yvi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o5yvi"]
@@ -68,50 +61,53 @@ frame_progress = 0.14964102
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=251352132]
 
-[node name="PopupMenu" parent="CanvasLayer" unique_id=1284730177 instance=ExtResource("3_ldgsr")]
-visible = false
-
-[node name="Pause" type="Button" parent="CanvasLayer" unique_id=353472823]
-offset_left = 75.0
+[node name="Pause" type="TextureButton" parent="CanvasLayer" unique_id=655695606]
+offset_left = 160.0
 offset_top = 2.0
-offset_right = 90.0
-offset_bottom = 17.0
+offset_right = 176.0
+offset_bottom = 18.0
+size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_h4fw4")
 shortcut = SubResource("Shortcut_o5yvi")
-text = "⏸"
+texture_normal = ExtResource("4_o5yvi")
 metadata/_edit_use_anchors_ = true
 
 [node name="Health Bar1" parent="CanvasLayer" unique_id=1008922715 instance=ExtResource("3_v158k")]
-offset_left = -96.0
+offset_left = 3.0
 offset_top = 23.0
-offset_right = -32.0
+offset_right = 67.0
 offset_bottom = 55.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Super1" parent="CanvasLayer" unique_id=1273008541 instance=ExtResource("4_h4fw4")]
-offset_left = -96.0
-offset_right = -96.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Health Bar2" parent="CanvasLayer" unique_id=520670891 instance=ExtResource("3_v158k")]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -163.0
+offset_left = -64.0
 offset_top = 23.0
-offset_right = -99.0
+offset_right = 0.0
 offset_bottom = 55.0
 grow_horizontal = 0
 metadata/_edit_use_anchors_ = true
 
 [node name="Super2" parent="CanvasLayer" unique_id=794497865 instance=ExtResource("4_h4fw4")]
-offset_left = 112.0
+offset_left = 211.0
 offset_top = -1.0
-offset_right = 112.0
+offset_right = 211.0
 offset_bottom = -1.0
 metadata/_edit_use_anchors_ = true
+
+[node name="Pause Display" type="ColorRect" parent="CanvasLayer" unique_id=1517490434]
+visible = false
+offset_right = 336.0
+offset_bottom = 234.0
+color = Color(0, 0, 0, 0.6627451)
+
+[node name="PopupMenu" parent="CanvasLayer" unique_id=1284730177 instance=ExtResource("3_ldgsr")]
+visible = false
 
 [node name="Player" parent="." unique_id=297062209 instance=ExtResource("1_ebmjs")]
 modulate = Color(0.9490196, 0.9490196, 0.9490196, 1)

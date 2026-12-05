@@ -43,3 +43,7 @@ func _ready() -> void:
 	Global.on("selectCharacters", func(room_name):
 		Global.room_name = room_name
 		get_tree().change_scene_to_file("res://Scenes/PlayerSelect.tscn"))
+
+func _process(_delta: float) -> void:
+	if $GUI/Back.button_pressed:
+		get_tree().change_scene_to_file("res://Scenes/menu.tscn")

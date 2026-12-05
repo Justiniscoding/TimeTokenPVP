@@ -17,7 +17,7 @@ var lightningScene = preload("res://Scenes/lightning.tscn")
 var lightningSuperScene = preload("res://Scenes/lightningsuper.tscn")
 var icicleScene = preload("res://Scenes/icicle.tscn")
 var arrowScene = preload("res://Scenes/crossbow_arrow.tscn")
-
+var iceSuper = preload("res://Scenes/ice_super.tscn")
 var gravity = 800
 var speed = 250.0
 var jump = -400
@@ -414,8 +414,12 @@ func fight():
 
 		if Input.is_action_just_pressed("super" + inputNum) and not Global.isMultiplayer and get_parent().get_node("CanvasLayer/Super" + inputNum).can_super():
 			get_parent().get_node("CanvasLayer/Super" + inputNum).did_super()
-
-			$AnimatedSprite2D.play("range" + pnum + addToSpriteName)
+			
+			if playerNumber == 3:
+				$AnimatedSprite2D.play("short" + pnum + addToSpriteName)
+			else:
+				$AnimatedSprite2D.play("range" + pnum + addToSpriteName)
+			
 			startup.reset(weapons["range" + pnum].charge)
 
 			forcedDirection = 1 if $AnimatedSprite2D.flip_h else -1
@@ -539,6 +543,16 @@ func fight():
 					get_parent().add_child(lightningSuper)
 
 					lightningSuper.position = position + Vector2(facing * 150, -30)
+				
+				elif playerNumber == 3:
+					var iceSuperObject = iceSuper.instantiate()
+					iceSuperObject.player = self
+					Global.iceSuperDirection = -facing
+					get_parent().add_child(iceSuperObject)
+					
+					stun.reset(65)
+					
+					iceSuperObject.position = position + Vector2(facing * 80, -30)
 	
 	if weaponState == WeaponState.ATTACKING and active.can():
 		if not didAttack:

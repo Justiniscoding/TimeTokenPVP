@@ -4,7 +4,7 @@ signal hpChange(player, amount)
 
 var p1hp = 100
 var p2hp = 100
-
+var iceSuperDirection
 var winning_player = 0
 var p2IsAI = true
 var playerNumber = 3

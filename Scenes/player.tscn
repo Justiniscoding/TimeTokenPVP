@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://6b46cgob32hp"]
 
 [ext_resource type="Script" uid="uid://djqet4f2r50s5" path="res://Scripts/player.gd" id="1_v0iea"]
-[ext_resource type="Shader" uid="uid://b1bw4a757awso" path="res://Scenes/player.gdshader" id="2_6t5aa"]
+[ext_resource type="Shader" uid="uid://p8227oh1i16q" path="res://Scenes/player.gdshader" id="2_6t5aa"]
 [ext_resource type="SpriteFrames" uid="uid://dvs15vbugaxi0" path="res://Art/player_spritesheet.tres" id="3_vgqql"]
 [ext_resource type="Texture2D" uid="uid://c8ul2exowvb88" path="res://Art/ENTRANCE SMASHY SMASH.png" id="7_3smsa"]
 

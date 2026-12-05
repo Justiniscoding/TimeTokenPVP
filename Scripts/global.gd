@@ -94,7 +94,7 @@ func emit(event_name: String, ...params):
 	var text = event_name
 	for param in params:
 		text += "\n" + str(param)
-	socket.send_text(text)
+		socket.send_text(text)
 	
 func setIsP2AI(isAI: bool):
 	p2IsAI = isAI

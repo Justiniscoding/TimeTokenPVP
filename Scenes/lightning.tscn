@@ -78,4 +78,3 @@ frame = 3
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=185689614]
 stream = ExtResource("3_41j16")
 volume_db = -5.0
-bus = &"SFX"

@@ -14,6 +14,7 @@ var jumpsound  = load("res://Sound Effects/lumora_studios-pixel-jump-319167.mp3"
 
 var fireballScene = preload("res://Scenes/fireball.tscn")
 var lightningScene = preload("res://Scenes/lightning.tscn")
+var lightningSuperScene = preload("res://Scenes/lightningsuper.gd")
 var icicleScene = preload("res://Scenes/icicle.tscn")
 var arrowScene = preload("res://Scenes/crossbow_arrow.tscn")
 
@@ -529,6 +530,12 @@ func fight():
 
 						if facing == 1:
 							arrow.position.x += 17
+				elif playerNumber == 2:
+					var lightningSuper = lightningSuperScene.instantiate()
+					lightningSuper.player = self
+					get_parent().add_child(lightningSuper)
+
+					lightningSuper.position = position + Vector2(facing * 150, -30)
 	
 	if weaponState == WeaponState.ATTACKING and active.can():
 		if not didAttack:

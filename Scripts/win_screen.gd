@@ -19,6 +19,9 @@ func _ready() -> void:
 	await $Front.animation_finished
 
 	get_tree().create_timer(4).connect("timeout", func():
-		get_tree().change_scene_to_file("res://Scenes/PlayerSelect.tscn")
+		if Global.isMultiplayer:
+			get_tree().change_scene_to_file("res://Scenes/menu.tscn")
+		else:
+			get_tree().change_scene_to_file("res://Scenes/PlayerSelect.tscn")
 		Global.p1hp = 100
 		Global.p2hp = 100)

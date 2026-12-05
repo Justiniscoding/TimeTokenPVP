@@ -4,13 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://drtel6jj76d3m" path="res://Art/TIME DEMON.png" id="2_epc8o"]
 [ext_resource type="PackedScene" uid="uid://305kt2e34ka6" path="res://Scenes/pause_menu.tscn" id="3_jqrm4"]
 [ext_resource type="PackedScene" uid="uid://cin1qi3ukycor" path="res://Scenes/health_bar.tscn" id="4_qvs6y"]
-[ext_resource type="PackedScene" uid="uid://dk863bdengewu" path="res://Scenes/super_meter.tscn" id="5_vbxcy"]
 [ext_resource type="PackedScene" uid="uid://6b46cgob32hp" path="res://Scenes/player.tscn" id="6_wwjaa"]
 [ext_resource type="PackedScene" uid="uid://csqbyyg467xfp" path="res://Scenes/map_1.tscn" id="7_tcyj5"]
 [ext_resource type="Script" uid="uid://bbldk7smspsne" path="res://Scripts/camera_2d.gd" id="8_cq27q"]
 [ext_resource type="AudioStream" uid="uid://dl3sxhtnvy34y" path="res://Music/MainThemeLoop.wav" id="9_igg81"]
-[ext_resource type="PackedScene" uid="uid://b88qmaxe3ua7i" path="res://Scenes/TimeToken.tscn" id="10_20ory"]
-[ext_resource type="PackedScene" uid="uid://brhbs5nnmy5w3" path="res://Scenes/DummyPlayer.tscn" id="11_jqrm4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rku1e"]
 atlas = ExtResource("2_epc8o")
@@ -81,27 +78,19 @@ shortcut = SubResource("Shortcut_l037w")
 text = "⏸"
 
 [node name="Health Bar1" parent="CanvasLayer" unique_id=949530003 instance=ExtResource("4_qvs6y")]
-offset_top = 23.0
+offset_top = 1.0
 offset_right = 64.0
-offset_bottom = 55.0
-
-[node name="Super1" parent="CanvasLayer" unique_id=1273008541 instance=ExtResource("5_vbxcy")]
+offset_bottom = 33.0
 
 [node name="Health Bar2" parent="CanvasLayer" unique_id=1448251435 instance=ExtResource("4_qvs6y")]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -67.0
-offset_top = 23.0
+offset_top = 1.0
 offset_right = -3.0
-offset_bottom = 55.0
+offset_bottom = 33.0
 grow_horizontal = 0
-
-[node name="Super2" parent="CanvasLayer" unique_id=2092601043 instance=ExtResource("5_vbxcy")]
-offset_left = 208.0
-offset_top = -1.0
-offset_right = 208.0
-offset_bottom = -1.0
 
 [node name="Player" parent="." unique_id=297062209 instance=ExtResource("6_wwjaa")]
 modulate = Color(0.9490196, 0.9490196, 0.9490196, 1)
@@ -114,11 +103,12 @@ position = Vector2(71, 5)
 position = Vector2(56, -7)
 script = ExtResource("8_cq27q")
 player1 = NodePath("../Player")
-player2 = NodePath("../DummyPlayer")
+player2 = NodePath("")
 
 [node name="MainThemeLoopPlayer" type="AudioStreamPlayer2D" parent="." unique_id=571823385]
 position = Vector2(-1, 0)
 stream = ExtResource("9_igg81")
+autoplay = true
 bus = &"Music"
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1607753984]
@@ -127,15 +117,8 @@ offset_top = -3.0
 offset_right = 132.0
 offset_bottom = 37.0
 
-[node name="TimeToken" parent="." unique_id=15822373 instance=ExtResource("10_20ory")]
-position = Vector2(98, 50)
-original = true
-
 [node name="DeadZone" type="Area2D" parent="." unique_id=931238021]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeadZone" unique_id=1757443412]
 position = Vector2(-57, 611)
 shape = SubResource("RectangleShape2D_wgxj0")
-
-[node name="DummyPlayer" parent="." unique_id=1870946685 instance=ExtResource("11_jqrm4")]
-position = Vector2(286, -34)

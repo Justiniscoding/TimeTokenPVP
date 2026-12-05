@@ -222,6 +222,9 @@ wss.on("connection", ws => {
 			//              console.log(args);
 			// 	emit(hitClient, "hit", ...args.slice(1));
 			// }
+		}else if(type == "lose"){
+			publish(ws, args[0], "win");
+			rooms.delete(args[0]);
 		}
 	});
 

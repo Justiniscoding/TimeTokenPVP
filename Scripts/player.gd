@@ -394,6 +394,9 @@ func doAI():
 				
 	
 func fight():
+	# print("offset pos")
+	# print($AnimatedSprite2D.offset)
+	# print($AnimatedSprite2D.position)
 	if currentAttack == Attacks.NONE and weaponState == WeaponState.READY:
 		if ai_disabled and Input.is_action_just_pressed("short" + inputNum) or ai_inputs.short > 0.5:
 			$AnimatedSprite2D.play("short" + pnum + addToSpriteName)
@@ -409,7 +412,7 @@ func fight():
 			currentAttack = Attacks.RANGED
 			weaponState = WeaponState.CHARGING
 
-		if Input.is_action_just_pressed("super" + inputNum) and get_parent().get_node("CanvasLayer/Super" + inputNum).can_super():
+		if Input.is_action_just_pressed("super" + inputNum) and not Global.isMultiplayer and get_parent().get_node("CanvasLayer/Super" + inputNum).can_super():
 			get_parent().get_node("CanvasLayer/Super" + inputNum).did_super()
 
 			$AnimatedSprite2D.play("range" + pnum + addToSpriteName)

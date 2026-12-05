@@ -66,41 +66,7 @@ frame_progress = 0.14964102
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=251352132]
 
-[node name="Pause" type="Button" parent="CanvasLayer" unique_id=353472823]
-offset_left = 171.0
-offset_top = 2.0
-offset_right = 186.0
-offset_bottom = 17.0
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_h4fw4")
-shortcut = SubResource("Shortcut_o5yvi")
-text = "⏸"
-
-[node name="Health Bar1" parent="CanvasLayer" unique_id=1008922715 instance=ExtResource("3_v158k")]
-offset_top = 23.0
-offset_right = 64.0
-offset_bottom = 55.0
-
-[node name="Super1" parent="CanvasLayer" unique_id=1273008541 instance=ExtResource("4_h4fw4")]
-
-[node name="Health Bar2" parent="CanvasLayer" unique_id=520670891 instance=ExtResource("3_v158k")]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -67.0
-offset_top = 23.0
-offset_right = -3.0
-offset_bottom = 55.0
-grow_horizontal = 0
-
-[node name="Super2" parent="CanvasLayer" unique_id=794497865 instance=ExtResource("4_h4fw4")]
-offset_left = 208.0
-offset_top = -1.0
-offset_right = 208.0
-offset_bottom = -1.0
-
-[node name="PopupMenu" type="PopupMenu" parent="CanvasLayer" unique_id=1497500546]
+[node name="PopupMenu" type="Popup" parent="CanvasLayer" unique_id=1643231537]
 oversampling_override = 1.0
 initial_position = 1
 size = Vector2i(250, 175)
@@ -185,6 +151,40 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 max_value = 1.0
 step = 0.025
+
+[node name="Pause" type="Button" parent="CanvasLayer" unique_id=353472823]
+offset_left = 171.0
+offset_top = 2.0
+offset_right = 186.0
+offset_bottom = 17.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_h4fw4")
+shortcut = SubResource("Shortcut_o5yvi")
+text = "⏸"
+
+[node name="Health Bar1" parent="CanvasLayer" unique_id=1008922715 instance=ExtResource("3_v158k")]
+offset_top = 23.0
+offset_right = 64.0
+offset_bottom = 55.0
+
+[node name="Super1" parent="CanvasLayer" unique_id=1273008541 instance=ExtResource("4_h4fw4")]
+
+[node name="Health Bar2" parent="CanvasLayer" unique_id=520670891 instance=ExtResource("3_v158k")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -67.0
+offset_top = 23.0
+offset_right = -3.0
+offset_bottom = 55.0
+grow_horizontal = 0
+
+[node name="Super2" parent="CanvasLayer" unique_id=794497865 instance=ExtResource("4_h4fw4")]
+offset_left = 208.0
+offset_top = -1.0
+offset_right = 208.0
+offset_bottom = -1.0
 
 [node name="Player" parent="." unique_id=297062209 instance=ExtResource("1_ebmjs")]
 modulate = Color(0.9490196, 0.9490196, 0.9490196, 1)

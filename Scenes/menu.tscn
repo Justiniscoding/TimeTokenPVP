@@ -9,6 +9,7 @@ script = ExtResource("1_xhh6f")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1607523533]
 stream = ExtResource("1_1rerr")
+bus = &"Music"
 
 [node name="StartScene" type="Sprite2D" parent="." unique_id=993126360]
 position = Vector2(160, 112)

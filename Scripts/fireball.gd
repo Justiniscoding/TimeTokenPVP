@@ -9,8 +9,10 @@ var player: Node
 var speed = 250
 
 var direction = 1
+var angle = 0
 
 var timer = 0
+var damage = 0
 
 var middleAudio
 
@@ -66,9 +68,9 @@ func _physics_process(delta: float) -> void:
 			did_hit = true
 
 			if Global.isMultiplayer:
-				Global.emit("hitPlayer", body.name, 5, 400 * direction, 0, 0)
+				Global.emit("hitPlayer", body.name, damage, 400 * direction, 0, 0)
 			else:
-				Global.remove_hp(playerNumber, 3)
+				Global.remove_hp(playerNumber, damage)
 				body.targetVel.x = 400 * direction
 
 		$AnimatedSprite2D.play("explode")
@@ -83,4 +85,5 @@ func _physics_process(delta: float) -> void:
 			queue_free())
 
 
-	position.x += direction * speed * delta
+	position.x += direction * speed * delta * cos(angle)
+	position.y += direction * speed * delta * sin(angle)

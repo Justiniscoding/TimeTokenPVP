@@ -53,7 +53,8 @@ var stun = timer.new()
 enum Attacks {
 	NONE,
 	SHORT,
-	RANGED
+	RANGED,
+	SUPER
 }
 
 var facing = -1
@@ -101,7 +102,8 @@ var weapons = {
 	range1 = {
 		charge = 7,
 		attack = 24,
-		cooldown = 10
+		cooldown = 10,
+		damage = 3.0
 	},
 	short3 = {
 		charge = 5,
@@ -155,8 +157,7 @@ func _ready() -> void:
 			inputNum = str(2)
 			inNum = 2
 			playerNumber = Global.player2Number
-			if playerNumber != 4:
-				addToSpriteName = "2"
+			addToSpriteName = "2"
 	
 	pnum = str(playerNumber)
 	
@@ -191,6 +192,9 @@ func _ready() -> void:
 			$AnimatedSprite2D.offset.x = 15
 		else:
 			$AnimatedSprite2D.offset.x = 5
+	
+	if pnum == "4" and inputNum == "2":
+		$AnimatedSprite2D.offset.y = -7.5
 	
 	# fixes shader param issue
 	$AnimatedSprite2D.material = $AnimatedSprite2D.material.duplicate()
@@ -243,8 +247,6 @@ func doAI():
 	
 	myPosition = position
 	theirPosition = get_parent().get_node("Player").position
-	
-	
 	
 	var deltaX = theirPosition.x - myPosition.x
 	var deltaY = theirPosition.y - myPosition.y
@@ -398,6 +400,16 @@ func fight():
 			forcedDirection = 1 if $AnimatedSprite2D.flip_h else -1
 			currentAttack = Attacks.RANGED
 			weaponState = WeaponState.CHARGING
+
+		if Input.is_action_just_pressed("super" + inputNum) and get_parent().get_node("CanvasLayer/Super" + inputNum).can_super():
+			get_parent().get_node("CanvasLayer/Super" + inputNum).did_super()
+
+			$AnimatedSprite2D.play("range" + pnum + addToSpriteName)
+			startup.reset(weapons["range" + pnum].charge)
+
+			forcedDirection = 1 if $AnimatedSprite2D.flip_h else -1
+			currentAttack = Attacks.SUPER
+			weaponState = WeaponState.CHARGING
 	
 	if weaponState == WeaponState.CHARGING and startup.can():
 		weaponState = WeaponState.ATTACKING
@@ -433,7 +445,7 @@ func fight():
 					player.targetVel.y = -1500
 					player.targetVel.x = 1500 if $AnimatedSprite2D.flip_h else -1500
 					player.last_melee_hit_frame = Engine.get_physics_frames()
-		else:
+		elif currentAttack == Attacks.RANGED:
 			if not didAttack:
 				didAttack = true
 				if playerNumber == 1:
@@ -442,6 +454,7 @@ func fight():
 					get_parent().add_child(fireball)
 
 					fireball.position = position + Vector2(facing * 20, -10)
+					fireball.damage = weapons["range" + pnum].damage
 
 					fireball.direction = facing
 				elif playerNumber == 2:
@@ -475,7 +488,40 @@ func fight():
 
 					if facing == 1:
 						arrow.position.x += 17
+		elif currentAttack == Attacks.SUPER:
+			if not didAttack:
+				didAttack = true
+				
+				if playerNumber == 1:
+					for i in range(7):
+						if is_on_floor() and i > 3:
+							continue
 
+						var fireball = fireballScene.instantiate()
+						fireball.player = self
+						get_parent().add_child(fireball)
+
+						fireball.position = position + Vector2(facing * 20, -10)
+						fireball.damage = 10
+
+						fireball.direction = facing
+						fireball.angle = (i - 3) * PI / 12.0
+				elif playerNumber == 4:
+					for i in range(5):
+						var arrow = arrowScene.instantiate()
+						arrow.direction = facing
+						arrow.damage = 12
+
+						arrow.angle = (i - 2) * PI / 20
+
+						get_parent().add_child(arrow)
+						
+						arrow.player = self
+
+						arrow.position = position + Vector2(facing * 25, -4.5)
+
+						if facing == 1:
+							arrow.position.x += 17
 	
 	if weaponState == WeaponState.ATTACKING and active.can():
 		if not didAttack:

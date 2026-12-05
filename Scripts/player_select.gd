@@ -13,6 +13,7 @@ var player_ready := [false, false]
 var frame_timers = [0, 0]
 var clock_frames = [0, 0]
 var clock_targets = [0, 0]
+var counting_down = false
 
 var start_timer = 0
 
@@ -24,6 +25,15 @@ func _ready() -> void:
 
 		Global.on("changeCharacter", func(character_number):
 			player_nums[1] = int(character_number))
+		Global.on("selectCharacter", func():
+			player_ready[1] = true)
+		Global.on("deselectCharacter", func():
+			player_ready[1] = false)
+		Global.on("countdown", func():
+			counting_down = true)
+		Global.on("countdownReset", func():
+			counting_down = false)
+
 	$AudioStreamPlayer2D.play()
 
 func _process(delta: float) -> void:
@@ -64,10 +74,13 @@ func _process(delta: float) -> void:
 
 			if Input.is_action_just_pressed("short" + str(i + 1)):
 				player_ready[i] = !player_ready[i]
+
 				if player_ready[i]:
+					Global.emit("selectCharacter", Global.room_name)
 					selected_node.pause()
 					selected_node.frame = 0
 				else:
+					Global.emit("deselectCharacter", Global.room_name)
 					selected_node.play()
 					player_ready[i] = false
 
@@ -108,7 +121,7 @@ func _process(delta: float) -> void:
 
 		get_node("Player" + str(i + 1) + " TT").frame = clock_frames[i]
 
-	if player_ready[0] and player_ready[1]:
+	if player_ready[0] and player_ready[1] and not Global.isMultiplayer or Global.isMultiplayer and counting_down:
 		if start_timer == 0:
 			$AudioStreamPlayer2D.stop()
 			$AudioStreamPlayer2D2.play()
@@ -122,3 +135,6 @@ func _process(delta: float) -> void:
 	else:
 		start_timer = 0
 		$Fade.color.a = 0
+		if $AudioStreamPlayer2D2.playing:
+			$AudioStreamPlayer2D2.stop()
+			$AudioStreamPlayer2D.play()

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dqcxqsk3jqtm3"]
+
+[ext_resource type="Texture2D" uid="uid://cy5o1cosaxkq1" path="res://Art/Totorial Menu.png" id="1_7n6eb"]
+[ext_resource type="Script" uid="uid://cisb0i36wdy5w" path="res://tutorial.gd" id="2_yb1ct"]
+[ext_resource type="Texture2D" uid="uid://c0x4hvy5mhgw1" path="res://Art/Time Token.png" id="3_ehuit"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yb1ct"]
+
+[node name="Tutorial" type="Sprite2D" unique_id=1860815300]
+texture = ExtResource("1_7n6eb")
+centered = false
+script = ExtResource("2_yb1ct")
+
+[node name="Back" type="Button" parent="." unique_id=14357771]
+offset_left = 190.0
+offset_top = -1.0
+offset_right = 319.0
+offset_bottom = 19.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_yb1ct")
+text = "	"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=735600965]
+position = Vector2(153, 188)
+texture = ExtResource("3_ehuit")
+hframes = 12

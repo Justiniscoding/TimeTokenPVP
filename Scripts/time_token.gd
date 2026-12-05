@@ -19,7 +19,7 @@ func _ready() -> void:
 func teleport() -> void:
 	playerNode.hasTime = false
 	isTeleporting = true
-	playerNode.get_node("AnimatedSprite2D").material.set_shader_parameter("enabled", true)
+	# playerNode.get_node("AnimatedSprite2D").material.set_shader_parameter("enabled", true)
 
 	if playerNode.name == "Player":
 		get_parent().get_node("CanvasLayer/Super1").use_time_token()
@@ -28,17 +28,11 @@ func teleport() -> void:
 
 func _process(delta: float) -> void:
 	if isTeleporting:
-		var time = playerNode.get_node("AnimatedSprite2D").material.get_shader_parameter("time")
-
-		if time >= 0.5:
-			playerNode.get_node("AnimatedSprite2D").material.set_shader_parameter("enabled", false)
-			playerNode.position = teleTo
-			playerNode.canDoubleJump = true
-			playerNode.get_node("AnimatedSprite2D").material.set_shader_parameter("time", 0.0)
-			queue_free()
-			return
-
-		playerNode.get_node("AnimatedSprite2D").material.set_shader_parameter("time", time + delta * 3.0)
+		playerNode.get_node("AnimatedSprite2D").material.set_shader_parameter("enabled", false)
+		playerNode.position = teleTo
+		playerNode.canDoubleJump = true
+		playerNode.get_node("AnimatedSprite2D").material.set_shader_parameter("time", 0.0)
+		queue_free()
 		return
 
 	if debounce > 0:

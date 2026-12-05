@@ -12,6 +12,7 @@ var player2Number = 2
 
 var isMultiplayer = false
 var room_name := ""
+var multi_p2 = false
 var socket: WebSocketPeer
 
 var music_volume = 1.0

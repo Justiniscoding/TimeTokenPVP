@@ -14,6 +14,7 @@ func createRoom() -> void:
 	$GUI/VBoxContainer2/CreatRoom.disabled = true
 	
 func joinRoom(roomName: String) -> void:
+	Global.multi_p2 = true
 	Global.emit("joinRoom", roomName)
 
 func uuid() -> String:

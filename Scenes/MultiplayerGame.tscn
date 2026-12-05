@@ -1,32 +1,141 @@
 [gd_scene format=3 uid="uid://dtu1iag02j6p3"]
 
 [ext_resource type="Script" uid="uid://37wnrt51c8e2" path="res://Scripts/multiplayer_game.gd" id="1_iqufw"]
+[ext_resource type="Texture2D" uid="uid://drtel6jj76d3m" path="res://Art/TIME DEMON.png" id="2_epc8o"]
+[ext_resource type="PackedScene" uid="uid://305kt2e34ka6" path="res://Scenes/pause_menu.tscn" id="3_jqrm4"]
+[ext_resource type="PackedScene" uid="uid://cin1qi3ukycor" path="res://Scenes/health_bar.tscn" id="4_qvs6y"]
+[ext_resource type="PackedScene" uid="uid://dk863bdengewu" path="res://Scenes/super_meter.tscn" id="5_vbxcy"]
+[ext_resource type="PackedScene" uid="uid://6b46cgob32hp" path="res://Scenes/player.tscn" id="6_wwjaa"]
+[ext_resource type="PackedScene" uid="uid://csqbyyg467xfp" path="res://Scenes/map_1.tscn" id="7_tcyj5"]
+[ext_resource type="Script" uid="uid://bbldk7smspsne" path="res://Scripts/camera_2d.gd" id="8_cq27q"]
+[ext_resource type="AudioStream" uid="uid://dl3sxhtnvy34y" path="res://Music/MainThemeLoop.wav" id="9_igg81"]
+[ext_resource type="PackedScene" uid="uid://b88qmaxe3ua7i" path="res://Scenes/TimeToken.tscn" id="10_20ory"]
+[ext_resource type="PackedScene" uid="uid://brhbs5nnmy5w3" path="res://Scenes/DummyPlayer.tscn" id="11_jqrm4"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xs5hf"]
-size = Vector2(455.5, 20)
+[sub_resource type="AtlasTexture" id="AtlasTexture_rku1e"]
+atlas = ExtResource("2_epc8o")
+region = Rect2(0, 448, 720, 448)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfjv2"]
+atlas = ExtResource("2_epc8o")
+region = Rect2(720, 448, 720, 448)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1phco"]
+atlas = ExtResource("2_epc8o")
+region = Rect2(1440, 448, 720, 448)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1xfo5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rku1e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfjv2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1phco")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jsote"]
+bg_color = Color(0.8784684, 0.4759354, 0.26503515, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 16
+
+[sub_resource type="Shortcut" id="Shortcut_l037w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wgxj0"]
+size = Vector2(2270, 446)
 
 [node name="MultiplayerGame" type="Node2D" unique_id=1044783140]
 script = ExtResource("1_iqufw")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1277667540]
-collision_layer = 2
+[node name="Time Demon" type="AnimatedSprite2D" parent="." unique_id=2025206251]
+modulate = Color(1, 1, 1, 0)
+texture_filter = 2
+position = Vector2(98, 30)
+sprite_frames = SubResource("SpriteFrames_1xfo5")
+autoplay = "default"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=538302176]
-position = Vector2(221.25, 240)
-shape = SubResource("RectangleShape2D_xs5hf")
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1012397830]
 
-[node name="OtherPlayers" type="Node2D" parent="." unique_id=1547034198]
+[node name="PopupMenu" parent="CanvasLayer" unique_id=1284730177 instance=ExtResource("3_jqrm4")]
+visible = false
 
-[node name="LineEdit" type="LineEdit" parent="." unique_id=1794215535]
-offset_right = 103.0
-offset_bottom = 31.0
-placeholder_text = "ip address"
+[node name="Pause" type="Button" parent="CanvasLayer" unique_id=1139668308]
+offset_left = 171.0
+offset_top = 2.0
+offset_right = 186.0
+offset_bottom = 17.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_jsote")
+shortcut = SubResource("Shortcut_l037w")
+text = "⏸"
 
-[node name="Button" type="Button" parent="." unique_id=1686173105]
-offset_left = 105.0
-offset_top = 4.0
-offset_right = 140.0
-offset_bottom = 23.0
-rotation = 0.001819271
-theme_override_font_sizes/font_size = 7
-text = "connect"
+[node name="Health Bar1" parent="CanvasLayer" unique_id=949530003 instance=ExtResource("4_qvs6y")]
+offset_top = 23.0
+offset_right = 64.0
+offset_bottom = 55.0
+
+[node name="Super1" parent="CanvasLayer" unique_id=1273008541 instance=ExtResource("5_vbxcy")]
+
+[node name="Health Bar2" parent="CanvasLayer" unique_id=1448251435 instance=ExtResource("4_qvs6y")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -67.0
+offset_top = 23.0
+offset_right = -3.0
+offset_bottom = 55.0
+grow_horizontal = 0
+
+[node name="Super2" parent="CanvasLayer" unique_id=2092601043 instance=ExtResource("5_vbxcy")]
+offset_left = 208.0
+offset_top = -1.0
+offset_right = 208.0
+offset_bottom = -1.0
+
+[node name="Player" parent="." unique_id=297062209 instance=ExtResource("6_wwjaa")]
+modulate = Color(0.9490196, 0.9490196, 0.9490196, 1)
+position = Vector2(-118, -15)
+
+[node name="Map 1" parent="." unique_id=850850135 instance=ExtResource("7_tcyj5")]
+position = Vector2(71, 5)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1936942092 node_paths=PackedStringArray("player1", "player2")]
+position = Vector2(56, -7)
+script = ExtResource("8_cq27q")
+player1 = NodePath("../Player")
+player2 = NodePath("../DummyPlayer")
+
+[node name="MainThemeLoopPlayer" type="AudioStreamPlayer2D" parent="." unique_id=571823385]
+position = Vector2(-1, 0)
+stream = ExtResource("9_igg81")
+bus = &"Music"
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1607753984]
+offset_left = 4.0
+offset_top = -3.0
+offset_right = 132.0
+offset_bottom = 37.0
+
+[node name="TimeToken" parent="." unique_id=15822373 instance=ExtResource("10_20ory")]
+position = Vector2(98, 50)
+original = true
+
+[node name="DeadZone" type="Area2D" parent="." unique_id=931238021]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeadZone" unique_id=1757443412]
+position = Vector2(-57, 611)
+shape = SubResource("RectangleShape2D_wgxj0")
+
+[node name="DummyPlayer" parent="." unique_id=1870946685 instance=ExtResource("11_jqrm4")]
+position = Vector2(286, -34)

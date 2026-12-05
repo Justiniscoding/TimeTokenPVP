@@ -208,19 +208,20 @@ wss.on("connection", ws => {
 			publish(ws, args[0], "deselectCharacter");
 		}
 
-
 		// ------ GAME LOGIC -------
 		if (type == "playerMove") {
-			publish(ws, "game", "playerMove", ws.id, ...args);
+			publish(ws, args[0], "playerMove", ...args.slice(1));
 		} else if (type == "hitPlayer") {
-			const hitClient = clients.get(args[0]);
+			// const hitClient = clients.get(args[0]);
 
-			if (hitClient) {
-                console.log("The hit client is of id " + hitClient);
-                console.log("Sending hit message with");
-                console.log(args);
-				emit(hitClient, "hit", ...args.slice(1));
-			}
+			publish(ws, args[0], "hit", ...args.slice(1));
+
+			// if (hitClient) {
+			//              console.log("The hit client is of id " + hitClient);
+			//              console.log("Sending hit message with");
+			//              console.log(args);
+			// 	emit(hitClient, "hit", ...args.slice(1));
+			// }
 		}
 	});
 

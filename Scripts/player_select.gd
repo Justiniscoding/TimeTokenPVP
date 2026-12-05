@@ -131,7 +131,12 @@ func _process(delta: float) -> void:
 		if start_timer > 6:
 			Global.playerNumber = player_nums[0] + 1
 			Global.player2Number = player_nums[1] + 1
-			get_tree().change_scene_to_file("res://Scenes/game.tscn")
+
+			if Global.isMultiplayer:
+				get_tree().change_scene_to_file("res://Scenes/MultiplayerGame.tscn")
+				Global.emit("starting", Global.room_name)
+			else:
+				get_tree().change_scene_to_file("res://Scenes/game.tscn")
 	else:
 		start_timer = 0
 		$Fade.color.a = 0

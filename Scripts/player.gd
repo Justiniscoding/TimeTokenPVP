@@ -147,6 +147,7 @@ func _ready() -> void:
 		ai_disabled = false
 	else:
 		ai_disabled = true 
+
 	if not Global.isMultiplayer:
 		if name == "Player":
 			inputNum = str(1)
@@ -158,6 +159,12 @@ func _ready() -> void:
 			inNum = 2
 			playerNumber = Global.player2Number
 			addToSpriteName = "2"
+	
+	if Global.isMultiplayer:
+		inputNum = str(1)
+		inNum = 1
+		playerNumber = Global.playerNumber
+		facing = 1
 	
 	pnum = str(playerNumber)
 	

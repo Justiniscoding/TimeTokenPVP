@@ -1,18 +1,14 @@
 extends Node2D
 
-const playerScene = preload("res://Scenes/player.tscn")
-const dummyPlayerScene = preload("res://Scenes/DummyPlayer.tscn")
-
 var player
 var otherPlayers
 
-func playerMove(id: String, x: String, y: String, facing: String, anim: String) -> void:
-	var otherPlayer = get_node("OtherPlayers/" + id)
-	otherPlayer.targetPosition = Vector2(int(x), int(y))
-	otherPlayer.facing = facing
+func playerMove(x: String, y: String, facing: String, anim: String) -> void:
+	$DummyPlayer.targetPosition = Vector2(int(x), int(y))
+	$DummyPlayer.facing = facing
 
-	if otherPlayer.get_node("AnimatedSprite2D").animation != anim:
-		otherPlayer.get_node("AnimatedSprite2D").play(anim)
+	if $DummyPlayer.get_node("AnimatedSprite2D").animation != anim:
+		$DummyPlayer.get_node("AnimatedSprite2D").play(anim)
 
 func playerHit(damage: String, x: String, y: String, stun: String) -> void:
 	player.targetVel.x += int(x)
@@ -22,36 +18,18 @@ func playerHit(damage: String, x: String, y: String, stun: String) -> void:
 		player.stun.reset(int(stun))
 
 func _ready() -> void:
-	pass
-	# $Button.connect("button_down", func():
-	# 	for child in $OtherPlayers.get_children():
-	# 		child.queue_free()
-	#
-	# 	if player:
-	# 		player.queue_free()
-	#
-	# 	Global.set_process(false)
-	# 	Global.socket.close()
-	# 	Global.socket.connect_to_url($LineEdit.text, TLSOptions.client_unsafe())
-	# 	Global.set_process(true))
-	#
-	# Global.on("inGame", func(number, x, y):
-	# 	player = playerScene.instantiate()
-	# 	player.playerNumber = int(number)
-	# 	player.position = Vector2(int(x), int(y))
-	# 	add_child(player))
-	# Global.on("newPlayer", func(id, number, x, y):
-	# 	var newPlayer = dummyPlayerScene.instantiate()
-	# 	newPlayer.targetPosition = Vector2(int(x), int(y))
-	# 	newPlayer.player_number = int(number)
-	# 	newPlayer.position = Vector2(int(x), int(y))
-	# 	newPlayer.name = id
-	# 	$OtherPlayers.add_child(newPlayer))
-	# Global.on("playerQuit", func(id):
-	# 	get_node("OtherPlayers/" + id).queue_free())
-	#
-	# Global.on("playerMove", playerMove)
-	# Global.on("hit", playerHit)
+	Global.clear_events()
+
+	player = $Player
+
+	if Global.multi_p2:
+		var temp = player.position
+
+		player.position = $DummyPlayer.position
+		$DummyPlayer.position = temp
+
+	Global.on("playerMove", playerMove)
+	Global.on("hit", playerHit)
 
 var lastUpdate = 0
 
@@ -66,4 +44,4 @@ func _process(delta: float) -> void:
 
 		var anim = player.get_node("AnimatedSprite2D").animation
 
-		Global.emit("playerMove", player.position.x, player.position.y, player.facing, anim)
+		Global.emit("playerMove", Global.room_name, player.position.x, player.position.y, player.facing, anim)

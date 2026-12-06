@@ -146,6 +146,7 @@ const wss = new WebSocketServer({
 });
 
 const roomsSelected = {};
+const openRooms = []
 
 wss.on("connection", ws => {
 	ws.id = randomUUID();
@@ -154,6 +155,10 @@ wss.on("connection", ws => {
 	console.log("Connection received from " + ws.id);
 
 	joinRoom(ws, "findRooms")
+
+	for(let room of openRooms){
+		emit(ws, "createRoom", room);
+	}
 
 	// const playerX = Math.floor(Math.random() * 250);
 	// const playerY = -50;
@@ -182,11 +187,13 @@ wss.on("connection", ws => {
 			publish(ws, "findRooms", "createRoom", args[0]);
 			leaveRoom(ws, "findRooms");
 			joinRoom(ws, args[0]);
+			openRooms.push(args[0]);
 		}else if(type == "joinRoom"){
 			leaveRoom(ws, "findRooms")
 			joinRoom(ws, args[0]);
 			roomsSelected[args[0]] = [];
 			shout(args[0], "selectCharacters", args[0]);
+			openRooms.splice(openRooms.findIndex(el => el == args[0]), 1);
 		}else if(type == "changeCharacter"){
 			publish(ws, args[0], "changeCharacter", args[1]);
 		}else if(type == "selectCharacter"){
